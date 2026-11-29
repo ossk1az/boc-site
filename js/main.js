@@ -174,21 +174,38 @@
       '<p class="note reveal">' + fmt(dg.reward) + '</p>');
   }
 
+  // Осада Британии
+  var sg = c.siege;
+  if (sg) {
+    html += section('siege', 'section--alt', head(sg, 'siege') +
+      '<p class="note reveal dungeon__when">🛡️ ' + fmt(sg.when) + '</p>' +
+      '<div class="grid grid--4">' + list(sg.items, function (it) {
+        return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+          '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
+      }) + '</div>' +
+      '<h3 class="dungeon__sub reveal">' + esc(sg.armyTitle) + '</h3>' +
+      '<div class="bosses reveal">' + list(sg.army, function (b) {
+        return '<div class="slab boss"><span class="boss__icon" aria-hidden="true">' + b.icon + '</span><div><b>' + esc(b.name) + '</b><small>' + esc(b.text) + '</small></div></div>';
+      }) + '</div>' +
+      '<p class="note reveal">' + fmt(sg.marshal) + '</p>' +
+      '<p class="note reveal">' + fmt(sg.reward) + '</p>');
+  }
+
   // Обновления (список выкладывает сервер: updates.json)
   if (c.updates) {
-    html += section('updates', 'section--alt', head(c.updates, 'updates') +
+    html += section('updates', '', head(c.updates, 'updates') +
       '<div id="updates-body" aria-live="polite"><p class="live__msg">' + esc(c.updates.loading) + '</p></div>');
   }
 
   // Смерть и долг
-  html += section('death', '', '<div class="parchment reveal">' +
+  html += section('death', 'section--alt', '<div class="parchment reveal">' +
     '<p class="parchment__kicker">' + esc(c.death.kicker) + '</p>' +
     '<h2 id="death-title">' + esc(c.death.title) + '</h2>' +
     '<ul>' + list(c.death.items, function (t) { return '<li>' + fmt(t) + '</li>'; }) + '</ul></div>');
 
   // Праздники
   var hol = c.holidays;
-  html += section('holidays', 'section--alt', head(hol, 'holidays') +
+  html += section('holidays', '', head(hol, 'holidays') +
     '<ol class="calendar reveal" id="calendar" tabindex="0" aria-label="' + esc(hol.title) + '">' + list(hol.items, function (it, i) {
       return '<li class="slab holiday" data-i="' + i + '"><span class="holiday__badge"></span>' +
         '<div class="holiday__icon" aria-hidden="true">' + it.icon + '</div>' +
@@ -198,7 +215,7 @@
 
   // Ветераны
   var v = c.veterans;
-  html += section('veterans', '', '<div class="veterans">' +
+  html += section('veterans', 'section--alt', '<div class="veterans">' +
     '<div class="reveal">' + '<h2 id="veterans-title">' + esc(v.title) + '</h2>' + ORNAMENT +
       '<p>' + fmt(v.text) + '</p>' +
       '<h4>' + esc(v.milestonesLabel) + '</h4>' +
@@ -208,7 +225,7 @@
 
   // Как начать
   var s = c.start;
-  html += section('start', 'section--alt', head(s, 'start') +
+  html += section('start', '', head(s, 'start') +
     '<div class="start">' +
       '<ol class="steps">' + list(s.steps, function (st, i) {
         return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span>' +
@@ -225,13 +242,13 @@
     '</div>');
 
   // Правила
-  html += section('rules', '', head(c.rules, 'rules') +
+  html += section('rules', 'section--alt', head(c.rules, 'rules') +
     '<div class="accordion reveal">' + list(c.rules.items, function (r, i) {
       return '<details class="slab"><summary><span class="acc__n">' + (i + 1) + '</span>' + esc(r.title) + '</summary><p>' + fmt(r.text) + '</p></details>';
     }) + '</div>');
 
   // FAQ
-  html += section('faq', 'section--alt', head(c.faq, 'faq') +
+  html += section('faq', '', head(c.faq, 'faq') +
     '<div class="accordion reveal">' + list(c.faq.items, function (q) {
       return '<details class="slab"><summary>' + esc(q.q) + '</summary><p>' + fmt(q.a) + '</p></details>';
     }) + '</div>');
