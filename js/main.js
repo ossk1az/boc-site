@@ -394,6 +394,22 @@
         }
         cards = card('🏰', DL.title, dd).replace('live__card"', 'live__card live__card--wide"') + cards;
       }
+      // осада Британии (пакет 125)
+      var sg = d.siege, SL = L.siege;
+      if (sg && SL) {
+        var sd = '';
+        if (!sg.enabled) sd += '<p>' + esc(SL.off) + '</p>';
+        else if (sg.running) {
+          sd += '<p class="live__big live__hot">' + esc(sg.marshal ? SL.marshal : SL.live) + '</p>';
+          sd += '<p class="live__row">' + esc(SL.wave) + ' <b>' + sg.wave + '/' + sg.waves + '</b> · ' + esc(SL.army) + ': <b>' + sg.army + '</b></p>';
+          sd += '<p class="live__row">' + esc(SL.heart) + ': <b>' + sg.heart + '%</b> · ' + esc(SL.barricades) + ': <b>' + sg.barricades + '/4</b></p>';
+        } else {
+          sd += '<p class="live__row">' + esc(sg.text) + '</p>';
+          if (sg.last) sd += '<p class="live__row">' + esc(SL.last) + ': ' + esc(sg.last) + '</p>';
+        }
+        if (sg.defenders) sd += '<p class="live__row">' + esc(SL.defenders) + ': ' + tag(sg.defenders, fn[sg.defenders] || sg.defenders) + '</p>';
+        cards = (sg.running ? card('🛡️', SL.title, sd).replace('live__card"', 'live__card live__card--wide"') + cards : cards + card('🛡️', SL.title, sd));
+      }
       h += '<div class="grid grid--3 live__cards">' + cards + '</div>';
       body.innerHTML = h;
     }
