@@ -473,3 +473,16 @@ h4 { font: 600 .72rem/1.2 var(--body); letter-spacing: .14em; text-transform: up
 .updates__text b { color: var(--text); }
 .updates__text .bullets { margin: 0 0 10px; }
 .updates__more { text-align: center; margin-top: 18px; }
+
+/* ---------- все команды игрока ---------- */
+.commands__all { margin-top: 12px; }
+.commands__all a { color: var(--gold, #e0b84a); text-decoration: none; font-weight: 600; }
+.cmdgroups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.cmdgroup { padding: 22px 24px; }
+.cmdgroup dl { margin-top: 12px; display: grid; gap: 2px; }
+.cmdgroup dl > div { display: grid; grid-template-columns: minmax(150px, 38%) 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.cmdgroup dl > div:last-child { border-bottom: 0; }
+.cmdgroup dt code { white-space: normal; word-break: break-word; }
+.cmdgroup dd { color: var(--muted); font-size: .9rem; }
+@media (max-width: 900px) { .cmdgroups { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .cmdgroup { padding: 16px; } .cmdgroup dl > div { grid-template-columns: 1fr; gap: 2px; } }

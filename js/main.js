@@ -238,8 +238,20 @@
         '<dl>' + list(s.commands, function (x) {
           return '<div><dt><code>' + esc(x.cmd) + '</code></dt><dd>' + fmt(x.text) + '</dd></div>';
         }) + '</dl>' +
+        '<p class="commands__all"><a href="#commands">' + esc(s.commandsAll) + '</a></p>' +
         '<h4>' + esc(s.chatTitle) + '</h4><p>' + fmt(s.chatTip) + '</p></aside>' +
     '</div>');
+
+  // Все команды игрока
+  var cm = c.commands;
+  if (cm) {
+    html += section('commands', 'section--alt', head(cm, 'commands') +
+      '<div class="cmdgroups">' + list(cm.groups, function (g) {
+        return '<div class="slab cmdgroup reveal"><h3>' + esc(g.title) + '</h3><dl>' + list(g.items, function (x) {
+          return '<div><dt><code>' + esc(x.cmd) + '</code></dt><dd>' + fmt(x.text) + '</dd></div>';
+        }) + '</dl></div>';
+      }) + '</div>');
+  }
 
   // Правила
   html += section('rules', 'section--alt', head(c.rules, 'rules') +
