@@ -48,7 +48,7 @@
 
     <main class="guide">
       <h1>Настройка клиента Орион</h1>
-      <p class="guide__lead">Пошагово: как играть на Bridge of Conflict через OrionUO (Orion Launcher), без файла <code>Play_BoC.cmd</code>. Займёт 5–10 минут.</p>
+      <p class="guide__lead">Как играть на Bridge of Conflict через OrionUO (Orion Launcher). Орион уже есть в нашем архиве клиента и настраивается сам; ручная настройка ниже нужна, только если у вас свой Орион.</p>
 
       <div class="guide__facts">
         <div class="slab"><b>Адрес сервера</b><span>46.175.147.143</span></div>
@@ -58,10 +58,23 @@
       </div>
 
       <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">★</span><div>
+          <h2>Быстрый способ: Орион из нашего архива</h2>
+          <p>Скачайте архив клиента и распакуйте его, например, в <code>D:\Games</code>. Не распаковывайте в <code>Program Files</code>: Windows не даст клиенту записывать настройки.</p>
+          <p>В папке <code>BoC_Client</code> запустите <b><code>Bridge of Conflict - Orion.exe</code></b>. Он сам укажет Ориону папку с файлами игры и адрес сервера и откроет Orion Launcher с готовым профилем <b>Bridge of Conflict</b>. Шифрование уже выключено.</p>
+          <p>В лаунчере нажмите <b>«Запустить»</b> и на экране входа введите логин и пароль. Если аккаунта ещё нет, придумайте их: аккаунт создастся при первом входе.</p>
+          <p>Ярлык на рабочий стол: правой кнопкой по <code>Bridge of Conflict - Orion.exe</code> → «Показать дополнительные параметры» → «Отправить» → «Рабочий стол (создать ярлык)».</p>
+          <p><a class="btn btn--ghost btn--sm" href="https://github.com/ossk1az/boc-site/releases/latest/download/BoC_Client.zip" target="_blank" rel="noopener">Скачать клиент</a></p>
+        </div></div>
+      </section>
+
+      <h2 style="font-size:1.3rem;margin:32px 0 14px">Свой Орион: ручная настройка</h2>
+
+      <section class="slab gstep">
         <div class="gstep__head"><span class="step__n" aria-hidden="true">1</span><div>
           <h2>Скачайте файлы игры</h2>
-          <p>Скачайте наш архив клиента и распакуйте его, например, в <code>D:\Games\Bridge of Conflict</code>. Не распаковывайте в <code>Program Files</code>: Windows не даст клиенту записывать настройки.</p>
-          <p>Файлы игры лежат в папке <code>BoC_Client\UO</code>. Её и нужно будет указать Ориону. Запускать <code>Play_BoC.cmd</code> не нужно.</p>
+          <p>Скачайте наш архив клиента и распакуйте его, например, в <code>D:\Games</code>. Не распаковывайте в <code>Program Files</code>.</p>
+          <p>Файлы игры лежат прямо в папке <code>BoC_Client</code>. Её и нужно будет указать Ориону.</p>
           <p><a class="btn btn--ghost btn--sm" href="https://github.com/ossk1az/boc-site/releases/latest/download/BoC_Client.zip" target="_blank" rel="noopener">Скачать файлы игры</a></p>
         </div></div>
       </section>
@@ -80,7 +93,7 @@
         <div class="gstep__head"><span class="step__n" aria-hidden="true">3</span><div>
           <h2>Укажите папки и создайте профиль</h2>
           <ul>
-            <li><b>Путь к файлам UO</b> — папка с файлами игры из шага 1 (<code>...\BoC_Client\UO</code>).</li>
+            <li><b>Путь к файлам UO</b> — папка с файлами игры из шага 1 (<code>...\BoC_Client</code>).</li>
             <li><b>Путь к Ориону</b> — папка лаунчера из шага 2.</li>
             <li><b>Язык</b> — Русский.</li>
           </ul>
@@ -151,7 +164,7 @@
           <h2>Если не получается</h2>
           <ul>
             <li><b>Не подключается или сразу отключает</b> — проверьте шаги 6–7: шифрование должно быть <code>No Crypt</code>, версия <code>7.0.102.3</code>. Проверьте адрес и порт в профиле (шаг 3).</li>
-            <li><b>Пишет, что не найдены файлы</b> — «Путь к файлам UO» должен вести в папку, где лежат <code>tiledata.mul</code> и <code>map0.mul</code> (<code>BoC_Client\UO</code>).</li>
+            <li><b>Пишет, что не найдены файлы</b> — «Путь к файлам UO» должен вести в папку, где лежат <code>tiledata.mul</code> и <code>map0.mul</code> (<code>BoC_Client</code>).</li>
             <li><b>Антивирус ругается на лаунчер</b> — добавьте папку Ориона в исключения или скачайте лаунчер заново с официальной страницы.</li>
             <li>Не помогло — пишите в <a href="https://discord.gg/6AzDWFs2Xu" target="_blank" rel="noopener">Discord</a>, приложите скриншот ошибки.</li>
           </ul>
