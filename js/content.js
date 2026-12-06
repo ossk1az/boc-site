@@ -49,6 +49,7 @@ window.content = {
     kinds: { bridge: "Битва за мост", siege: "Осада" },
     play: "Смотреть",
     all: "Все видео на YouTube",
+    openYt: "Не показывается? Открыть на YouTube",
     bridgeTitle: "Так выглядит Битва за мост"
   },
 

@@ -463,7 +463,7 @@
     setInterval(load, 5 * 60000);
   })();
 
-  /* ---------- видео с YouTube: обложка, плеер только после нажатия (youtube-nocookie) ---------- */
+  /* ---------- видео с YouTube: обложка, плеер только после нажатия ---------- */
   (function () {
     var V = c.videos, box = document.getElementById('videos-body'), bv = document.getElementById('bridge-video');
     if (!V || !box) return;
@@ -478,14 +478,21 @@
       Array.prototype.forEach.call(root.querySelectorAll('.vid'), function (b) {
         b.addEventListener('click', function () {
           var f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.getAttribute('data-id')) + '?autoplay=1&rel=0';
+          var id = encodeURIComponent(b.getAttribute('data-id')), short = b.getAttribute('data-short') === '1';
+          f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
           f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
           f.allowFullscreen = true;
           f.title = b.querySelector('.vid__title').textContent;
           var w = document.createElement('div');
           w.className = 'vid__frame' + (b.getAttribute('data-short') === '1' ? ' vid__frame--short' : '');
           w.appendChild(f);
-          b.parentNode.replaceChild(w, b);
+          var box = document.createElement('div');
+          box.appendChild(w);
+          var p = document.createElement('p');
+          p.className = 'vid__yt';
+          p.innerHTML = '<a href="https://www.youtube.com/' + (short ? 'shorts/' : 'watch?v=') + id + '" target="_blank" rel="noopener" data-goatcounter-click="youtube">' + esc(V.openYt) + '</a>';
+          box.appendChild(p);
+          b.parentNode.replaceChild(box, b);
         });
       });
     }
