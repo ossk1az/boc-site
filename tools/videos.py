@@ -50,6 +50,8 @@ def parse(xml):
         typ = re.search(r"Тип:\s*(.+)", desc)
         text = typ.group(1) if typ else title + "\n" + desc  # "Тип: ..." of the channel program decides when it is there
         kind = next((k for k, rx in KINDS if rx.search(text)), None)
+        if re.search(r"гайд|guide", title, re.I):
+            kind = None  # class guides mention the bridge in passing
         if not vid or not kind:
             continue
         out.append({"id": vid, "title": re.sub(r"\s*\|\s*Bridge of Confli\w*|#Shorts", "", title).strip(),
