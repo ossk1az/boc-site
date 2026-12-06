@@ -474,25 +474,55 @@
         '<span class="vid__kind">' + esc(V.kinds[v.kind] || '') + '</span>' +
         '<span class="vid__title">' + esc(v.title) + '</span></button>';
     }
+    function player(id, short, title) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.title = title;
+      var w = document.createElement('div');
+      w.className = 'vid__frame' + (short ? ' vid__frame--short' : '');
+      w.appendChild(f);
+      var box = document.createElement('div');
+      box.appendChild(w);
+      var p = document.createElement('p');
+      p.className = 'vid__yt';
+      p.innerHTML = '<a href="https://www.youtube.com/' + (short ? 'shorts/' : 'watch?v=') + id + '" target="_blank" rel="noopener" data-goatcounter-click="youtube">' + esc(V.openYt) + '</a>';
+      box.appendChild(p);
+      return box;
+    }
+    // вертикальный шортс открывается поверх страницы, чтобы не растягивать сетку; обычный ролик играет прямо в карточке
+    function modal(content) {
+      var m = document.createElement('div');
+      m.className = 'vmodal';
+      m.setAttribute('role', 'dialog');
+      m.setAttribute('aria-modal', 'true');
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'vmodal__close';
+      close.setAttribute('aria-label', V.close);
+      close.textContent = '×';
+      var inner = document.createElement('div');
+      inner.className = 'vmodal__in';
+      inner.appendChild(content);
+      m.appendChild(close);
+      m.appendChild(inner);
+      function shut() { m.remove(); document.documentElement.classList.remove('is-modal'); document.removeEventListener('keydown', key); }
+      function key(e) { if (e.key === 'Escape') shut(); }
+      close.addEventListener('click', shut);
+      m.addEventListener('click', function (e) { if (e.target === m) shut(); });
+      document.addEventListener('keydown', key);
+      document.body.appendChild(m);
+      document.documentElement.classList.add('is-modal');
+      close.focus();
+    }
     function wire(root) {
       Array.prototype.forEach.call(root.querySelectorAll('.vid'), function (b) {
         b.addEventListener('click', function () {
-          var f = document.createElement('iframe');
           var id = encodeURIComponent(b.getAttribute('data-id')), short = b.getAttribute('data-short') === '1';
-          f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-          f.allowFullscreen = true;
-          f.title = b.querySelector('.vid__title').textContent;
-          var w = document.createElement('div');
-          w.className = 'vid__frame' + (b.getAttribute('data-short') === '1' ? ' vid__frame--short' : '');
-          w.appendChild(f);
-          var box = document.createElement('div');
-          box.appendChild(w);
-          var p = document.createElement('p');
-          p.className = 'vid__yt';
-          p.innerHTML = '<a href="https://www.youtube.com/' + (short ? 'shorts/' : 'watch?v=') + id + '" target="_blank" rel="noopener" data-goatcounter-click="youtube">' + esc(V.openYt) + '</a>';
-          box.appendChild(p);
-          b.parentNode.replaceChild(box, b);
+          var title = b.querySelector('.vid__title').textContent;
+          if (short) modal(player(id, true, title));
+          else b.parentNode.replaceChild(player(id, false, title), b);
         });
       });
     }

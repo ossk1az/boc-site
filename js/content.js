@@ -50,6 +50,7 @@ window.content = {
     play: "Смотреть",
     all: "Все видео на YouTube",
     openYt: "Не показывается? Открыть на YouTube",
+    close: "Закрыть",
     bridgeTitle: "Так выглядит Битва за мост"
   },
 

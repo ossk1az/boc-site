@@ -54,7 +54,7 @@ def parse(xml):
             kind = None  # class guides mention the bridge in passing
         if not vid or not kind:
             continue
-        out.append({"id": vid, "title": re.sub(r"\s*\|\s*Bridge of Confli\w*|#Shorts", "", title).strip(),
+        out.append({"id": vid, "title": re.sub(r"\s*\|\s*Bridge of Confli\w*|\s*#\w+", "", title).strip(),
                     "published": e.findtext("a:published", "", NS), "kind": kind,
                     "short": "/shorts/" in link or "#shorts" in (title + desc).lower()})
     return out
@@ -74,6 +74,8 @@ def main():
     seen = {v["id"]: v for v in old}
     for v in fresh:
         seen[v["id"]] = v
+    for v in seen.values():
+        v["title"] = re.sub(r"\s*\|\s*Bridge of Confli\w*|\s*#\w+", "", v["title"]).strip()
     feed_ids = set(re.findall(r"<yt:videoId>([\w-]+)</yt:videoId>", xml))
     for vid in list(seen):
         if vid in feed_ids and vid not in {v["id"] for v in fresh}:
