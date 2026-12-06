@@ -89,6 +89,9 @@
   html += section('live', '', head(c.live, 'live') +
     '<div class="live" id="live-body" aria-live="polite"><p class="live__msg">' + esc(c.live.loading) + '</p></div>');
 
+  // Видео (заполняется из data/videos.json; без роликов раздел скрыт)
+  if (c.videos) html += section('videos', '', head(c.videos, 'videos') + '<div id="videos-body"></div>').replace('<section ', '<section hidden ');
+
   // О сервере
   html += section('about', '', head(c.about, 'about') +
     '<div class="grid grid--4">' + list(c.about.items, function (it) {
@@ -156,7 +159,8 @@
           '<p>' + fmt(it.text) + '</p>' +
           (it.points ? '<ul class="bullets">' + list(it.points, function (p) { return '<li>' + fmt(p) + '</li>'; }) + '</ul>' : '') +
         '</div></article>';
-    }) + '</div>');
+    }) + '</div>' +
+    '<div class="bridge-video" id="bridge-video" hidden></div>');
 
   // Подземелье
   var dg = c.dungeon;
@@ -455,6 +459,54 @@
     }
     load();
     setInterval(load, 5 * 60000);
+  })();
+
+  /* ---------- видео с YouTube: обложка, плеер только после нажатия (youtube-nocookie) ---------- */
+  (function () {
+    var V = c.videos, box = document.getElementById('videos-body'), bv = document.getElementById('bridge-video');
+    if (!V || !box) return;
+    var sec = box.closest('section');
+    function card(v, big) {
+      return '<button type="button" class="vid' + (v.short ? ' vid--short' : '') + (big ? ' vid--big' : '') + '" data-id="' + esc(v.id) + '" data-short="' + (v.short ? 1 : 0) + '">' +
+        '<span class="vid__img"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg"><i aria-hidden="true"></i></span>' +
+        '<span class="vid__kind">' + esc(V.kinds[v.kind] || '') + '</span>' +
+        '<span class="vid__title">' + esc(v.title) + '</span></button>';
+    }
+    function wire(root) {
+      Array.prototype.forEach.call(root.querySelectorAll('.vid'), function (b) {
+        b.addEventListener('click', function () {
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.getAttribute('data-id')) + '?autoplay=1&rel=0';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.title = b.querySelector('.vid__title').textContent;
+          var w = document.createElement('div');
+          w.className = 'vid__frame' + (b.getAttribute('data-short') === '1' ? ' vid__frame--short' : '');
+          w.appendChild(f);
+          b.parentNode.replaceChild(w, b);
+        });
+      });
+    }
+    var x = new XMLHttpRequest();
+    x.open('GET', V.url + '?t=' + Math.floor(Date.now() / 600000));
+    x.timeout = 15000;
+    x.onload = function () {
+      var d;
+      try { if (x.status !== 200) throw 0; d = JSON.parse(x.responseText); } catch (e) { return; }
+      var all = d.videos || [];
+      if (!all.length) return;
+      box.innerHTML = '<div class="grid grid--3 vids">' + list(all.slice(0, V.shown), function (v) { return card(v); }) + '</div>' +
+        '<p class="vids__more"><a class="btn btn--ghost btn--sm" ' + linkAttrs(d.channel || c.links.youtube) + '>' + esc(V.all) + '</a></p>';
+      if (sec) sec.hidden = false;
+      wire(box);
+      var bridge = all.filter(function (v) { return v.kind === 'bridge'; })[0];
+      if (bv && bridge) {
+        bv.innerHTML = '<h3>' + esc(V.bridgeTitle) + '</h3>' + card(bridge, true);
+        bv.hidden = false;
+        wire(bv);
+      }
+    };
+    x.send();
   })();
 
   /* ---------- обновления сервера ---------- */

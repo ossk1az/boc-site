@@ -40,6 +40,18 @@ window.content = {
     discord: "Discord"
   },
 
+  /* ---------- ВИДЕО с YouTube-канала (список собирает tools/videos.py раз в час) ---------- */
+  videos: {
+    title: "Видео",
+    lead: "Битвы за мост и осады Британии - записи с сервера.",
+    url: "https://raw.githubusercontent.com/ossk1az/boc-site/main/data/videos.json",
+    shown: 6,                          // сколько роликов в разделе
+    kinds: { bridge: "Битва за мост", siege: "Осада" },
+    play: "Смотреть",
+    all: "Все видео на YouTube",
+    bridgeTitle: "Так выглядит Битва за мост"
+  },
+
   /* ---------- HERO ---------- */
   hero: {
     eyebrow: "Ultima Online · Мост Раздора",
