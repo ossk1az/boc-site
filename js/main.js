@@ -44,239 +44,327 @@
   }
   function list(arr, fn) { return arr.map(fn).join(''); }
 
+  var PAGE = document.body.getAttribute('data-page') || 'home';
+
   /* ---------- шапка ---------- */
   var h = c.header;
   document.getElementById('header').innerHTML =
     '<div class="wrap header__in">' +
-      '<a class="logo" href="#top">' + esc(h.logo) + '</a>' +
+      '<a class="logo" href="index.html">' + esc(h.logo) + '</a>' +
       '<nav class="nav" id="nav" aria-label="Основное меню">' +
-        list(h.menu, function (m) { return '<a href="' + esc(m.href) + '">' + esc(m.text) + '</a>'; }) +
+        list(h.menu, function (m) { return '<a href="' + esc(m.href) + '"' + (m.page === PAGE ? ' aria-current="page"' : '') + '>' + esc(m.text) + '</a>'; }) +
         '<a class="nav__discord" ' + linkAttrs(c.links.discord) + '>' + esc(h.discord) + '</a>' +
       '</nav>' +
       '<div class="header__cta">' +
-        '<a class="btn btn--fire btn--sm" href="#start">' + esc(h.play) + '</a>' +
+        '<a class="btn btn--fire btn--sm" href="index.html#start">' + esc(h.play) + '</a>' +
         '<a class="btn btn--ghost btn--sm header__discord" ' + linkAttrs(c.links.discord) + '>' + esc(h.discord) + '</a>' +
         '<button class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="' + esc(c.ui.menuOpen) + '"><span></span><span></span><span></span></button>' +
       '</div>' +
     '</div>';
 
-  /* ---------- секции ---------- */
-  var html = '';
-
-  // Hero
-  var b = c.battle;
-  html += '<section class="hero" id="top">' +
-    ph(c.hero.image, 'ph--hero', true) +
-    '<div class="hero__glow" aria-hidden="true"><i></i><i></i></div>' +
-    '<div class="wrap hero__in">' +
-      '<p class="eyebrow">' + esc(c.hero.eyebrow) + '</p>' +
-      '<h1>' + esc(c.hero.title) + '</h1>' + ORNAMENT +
-      '<p class="hero__sub">' + fmt(c.hero.subtitle) + '</p>' +
-      '<div class="hero__btns">' +
-        '<a class="btn btn--fire" href="#start">' + esc(c.hero.btnPlay) + '</a>' +
-        '<a class="btn btn--ghost" ' + linkAttrs(c.links.discord) + '>' + esc(c.hero.btnDiscord) + '</a>' +
-      '</div>' +
-      '<div class="timer" id="timer" role="timer" aria-live="off">' +
-        '<p class="timer__label" id="timer-label">' + esc(b.labelNext) + '</p>' +
-        '<div class="timer__digits">' +
-          list([0, 1, 2], function (i) {
-            return '<div class="timer__cell"><b id="t' + i + '">--</b><span>' + esc(b.units[i]) + '</span></div>';
-          }) +
+  /* ---------- секции: каждая страница сайта собирает свои (content.pages) ---------- */
+  var b = c.battle, hol = c.holidays, S = {};
+  S.hero = function () {
+    var html = '';
+    // Hero
+    html += '<section class="hero" id="top">' +
+      ph(c.hero.image, 'ph--hero', true) +
+      '<div class="hero__glow" aria-hidden="true"><i></i><i></i></div>' +
+      '<div class="wrap hero__in">' +
+        '<p class="eyebrow">' + esc(c.hero.eyebrow) + '</p>' +
+        '<h1>' + esc(c.hero.title) + '</h1>' + ORNAMENT +
+        '<p class="hero__sub">' + fmt(c.hero.subtitle) + '</p>' +
+        '<div class="hero__btns">' +
+          '<a class="btn btn--fire" href="index.html#start">' + esc(c.hero.btnPlay) + '</a>' +
+          '<a class="btn btn--ghost" ' + linkAttrs(c.links.discord) + '>' + esc(c.hero.btnDiscord) + '</a>' +
         '</div>' +
-        '<p class="timer__note">' + esc(b.schedule) + '<span id="timer-local"></span></p>' +
-      '</div>' +
-    '</div></section>';
+        '<div class="timer" id="timer" role="timer" aria-live="off">' +
+          '<p class="timer__label" id="timer-label">' + esc(b.labelNext) + '</p>' +
+          '<div class="timer__digits">' +
+            list([0, 1, 2], function (i) {
+              return '<div class="timer__cell"><b id="t' + i + '">--</b><span>' + esc(b.units[i]) + '</span></div>';
+            }) +
+          '</div>' +
+          '<p class="timer__note">' + esc(b.schedule) + '<span id="timer-local"></span></p>' +
+        '</div>' +
+      '</div></section>';
+    return html;
+  };
 
-  // Сервер сейчас (заполняется из stats.json)
-  html += section('live', '', head(c.live, 'live') +
-    '<div class="live" id="live-body" aria-live="polite"><p class="live__msg">' + esc(c.live.loading) + '</p></div>');
+  S.live = function () {
+    var html = '';
+    // Сервер сейчас (заполняется из stats.json)
+    html += section('live', '', head(c.live, 'live') +
+      '<div class="live" id="live-body" aria-live="polite"><p class="live__msg">' + esc(c.live.loading) + '</p></div>');
+    return html;
+  };
 
-  // Видео (заполняется из data/videos.json; без роликов раздел скрыт)
-  if (c.videos) html += section('videos', '', head(c.videos, 'videos') + '<div id="videos-body"></div>').replace('<section ', '<section hidden ');
+  S.videos = function () {
+    var html = '';
+    // Видео (заполняется из data/videos.json; без роликов раздел скрыт)
+    if (c.videos) html += section('videos', '', head(c.videos, 'videos') + '<div id="videos-body"></div>').replace('<section ', '<section hidden ');
+    return html;
+  };
 
-  // О сервере
-  html += section('about', '', head(c.about, 'about') +
-    '<div class="grid grid--4">' + list(c.about.items, function (it) {
-      return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
-        '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
-    }) + '</div>');
-
-  // Фракции
-  var f = c.factions;
-  html += section('factions', 'section--alt', head(f, 'factions') +
-    '<div class="grid grid--3">' + list(f.items, function (it) {
-      return '<article class="slab faction faction--' + esc(it.id) + ' reveal">' +
-        ph(it.image, 'ph--card') +
-        '<div class="faction__body">' +
-          '<h3><span aria-hidden="true">' + it.icon + '</span> ' + esc(it.name) + '</h3>' +
-          '<p>' + fmt(it.text) + '</p>' +
-          '<dl>' +
-            '<div><dt>' + esc(f.labels.base) + '</dt><dd>' + fmt(it.base) + '</dd></div>' +
-            '<div><dt>' + esc(f.labels.classes) + '</dt><dd class="chips">' + list(it.classes, function (x) { return '<span>' + esc(x) + '</span>'; }) + '</dd></div>' +
-            '<div><dt>' + esc(f.labels.enemy) + '</dt><dd><strong>' + esc(it.enemy) + '</strong></dd></div>' +
-          '</dl>' +
-          (it.extra ? '<p class="faction__extra">' + fmt(it.extra) + '</p>' : '') +
-        '</div></article>';
-    }) + '</div>' +
-    '<div class="balance slab reveal">' +
-      '<h3>' + esc(f.balanceTitle) + '</h3>' +
-      '<div class="balance__bar" aria-hidden="true">' + list(f.shares, function (s) {
-        return '<span class="bg-' + esc(s.id) + '" style="flex:' + Number(s.value) + '"><b>' + esc(s.name) + '</b> ' + esc(s.label) + '</span>';
-      }) + '</div>' +
-      '<p>' + fmt(f.balance) + '</p>' +
-    '</div>');
-
-  // Классы
-  var k = c.classes;
-  html += section('classes', '', head(k, 'classes') +
-    '<p class="swipe-hint" aria-hidden="true">' + esc(k.labels.swipe) + '</p>' +
-    '<div class="classes" tabindex="0" aria-label="' + esc(k.title) + '">' + list(k.items, function (it) {
-      var out = it.factions.length === 1 && it.factions[0] === 'outcasts';
-      return '<article class="slab class ' + (out ? 'class--outcasts' : '') + ' reveal">' +
-        '<header><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
-          '<div><h3>' + esc(it.name) + '</h3><p class="class__role">' + esc(it.role) + '</p></div></header>' +
-        '<p class="tags">' + list(it.factions, function (id) {
-          return '<span class="tag tag--' + esc(id) + '">' + esc(k.factionNames[id]) + '</span>';
-        }) + '</p>' +
-        '<ul class="stats">' + list(Object.keys(it.stats), function (s) {
-          return '<li><span>' + esc(s) + '</span><i><u style="width:' + Math.min(100, it.stats[s] / k.statMax * 100) + '%"></u></i><b>' + esc(it.stats[s]) + '</b></li>';
-        }) + '</ul>' +
-        '<h4>' + esc(k.labels.skills) + '</h4>' +
-        '<p class="chips chips--skills">' + list(it.skills, function (s) { return '<span>' + esc(s) + '</span>'; }) + '</p>' +
-        '<ul class="proscons">' +
-          list(it.pros, function (p) { return '<li class="pro">' + fmt(p) + '</li>'; }) +
-          list(it.cons, function (p) { return '<li class="con">' + fmt(p) + '</li>'; }) +
-        '</ul></article>';
-    }) + '</div>' +
-    '<p class="note reveal">' + fmt(k.note) + '</p>');
-
-  // События
-  html += section('events', 'section--alt', head(c.events, 'events') +
-    '<div class="grid grid--4 events">' + list(c.events.items, function (it) {
-      return '<article class="slab event ' + (it.featured ? 'event--featured ' : '') + (it.wide ? 'event--wide ' : '') + 'reveal">' +
-        (it.image ? ph(it.image, 'ph--card') : '') +
-        '<div class="event__body">' +
-          '<div class="event__top"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
-          '<div><h3>' + esc(it.name) + '</h3><p class="event__when">' + esc(it.when) + '</p></div></div>' +
-          '<p>' + fmt(it.text) + '</p>' +
-          (it.points ? '<ul class="bullets">' + list(it.points, function (p) { return '<li>' + fmt(p) + '</li>'; }) + '</ul>' : '') +
-        '</div></article>';
-    }) + '</div>' +
-    '<div class="bridge-video" id="bridge-video" hidden></div>');
-
-  // Подземелье
-  var dg = c.dungeon;
-  if (dg) {
-    html += section('dungeon', '', head(dg, 'dungeon') +
-      '<p class="note reveal dungeon__when">🕕 ' + fmt(dg.when) + '</p>' +
-      '<div class="grid grid--4">' + list(dg.items, function (it) {
+  S.about = function () {
+    var html = '';
+    // О сервере
+    html += section('about', '', head(c.about, 'about') +
+      '<div class="grid grid--4">' + list(c.about.items, function (it) {
         return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
           '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
-      }) + '</div>' +
-      '<h3 class="dungeon__sub reveal">' + esc(dg.bossesTitle) + '</h3>' +
-      '<div class="bosses reveal">' + list(dg.bosses, function (b) {
-        return '<div class="slab boss"><span class="boss__icon" aria-hidden="true">' + b.icon + '</span><div><b>' + esc(b.name) + '</b><small>' + esc(b.text) + '</small></div></div>';
-      }) + '</div>' +
-      '<p class="note reveal">' + fmt(dg.reward) + '</p>');
-  }
-
-  // Осада Британии
-  var sg = c.siege;
-  if (sg) {
-    html += section('siege', 'section--alt', head(sg, 'siege') +
-      '<p class="note reveal dungeon__when">🛡️ ' + fmt(sg.when) + '</p>' +
-      '<div class="grid grid--4">' + list(sg.items, function (it) {
-        return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
-          '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
-      }) + '</div>' +
-      '<h3 class="dungeon__sub reveal">' + esc(sg.armyTitle) + '</h3>' +
-      '<div class="bosses reveal">' + list(sg.army, function (b) {
-        return '<div class="slab boss"><span class="boss__icon" aria-hidden="true">' + b.icon + '</span><div><b>' + esc(b.name) + '</b><small>' + esc(b.text) + '</small></div></div>';
-      }) + '</div>' +
-      '<p class="note reveal">' + fmt(sg.marshal) + '</p>' +
-      '<p class="note reveal">' + fmt(sg.reward) + '</p>');
-  }
-
-  // Обновления (список выкладывает сервер: updates.json)
-  if (c.updates) {
-    html += section('updates', '', head(c.updates, 'updates') +
-      '<div id="updates-body" aria-live="polite"><p class="live__msg">' + esc(c.updates.loading) + '</p></div>');
-  }
-
-  // Смерть и долг
-  html += section('death', 'section--alt', '<div class="parchment reveal">' +
-    '<p class="parchment__kicker">' + esc(c.death.kicker) + '</p>' +
-    '<h2 id="death-title">' + esc(c.death.title) + '</h2>' +
-    '<ul>' + list(c.death.items, function (t) { return '<li>' + fmt(t) + '</li>'; }) + '</ul></div>');
-
-  // Праздники
-  var hol = c.holidays;
-  html += section('holidays', '', head(hol, 'holidays') +
-    '<ol class="calendar reveal" id="calendar" tabindex="0" aria-label="' + esc(hol.title) + '">' + list(hol.items, function (it, i) {
-      return '<li class="slab holiday" data-i="' + i + '"><span class="holiday__badge"></span>' +
-        '<div class="holiday__icon" aria-hidden="true">' + it.icon + '</div>' +
-        '<h3>' + esc(it.name) + '</h3><p>' + fmt(it.when) + '</p></li>';
-    }) + '</ol>' +
-    '<p class="note reveal">' + fmt(hol.note) + '</p><p class="note note--dim reveal">❄ ' + fmt(hol.weather) + '</p>');
-
-  // Ветераны
-  var v = c.veterans;
-  html += section('veterans', 'section--alt', '<div class="veterans">' +
-    '<div class="reveal">' + '<h2 id="veterans-title">' + esc(v.title) + '</h2>' + ORNAMENT +
-      '<p>' + fmt(v.text) + '</p>' +
-      '<h4>' + esc(v.milestonesLabel) + '</h4>' +
-      '<p class="chips chips--gold">' + list(v.milestones, function (m) { return '<span>' + esc(m) + '</span>'; }) + '</p>' +
-      '<p class="note note--left">' + fmt(v.note) + '</p></div>' +
-    '<div class="reveal">' + ph(v.image, 'ph--box') + '</div></div>');
-
-  // Как начать
-  var s = c.start;
-  html += section('start', '', head(s, 'start') +
-    '<div class="start">' +
-      '<ol class="steps">' + list(s.steps, function (st, i) {
-        return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span>' +
-          '<div><h3>' + esc(st.title) + '</h3><p>' + fmt(st.text) + '</p>' +
-          (i === 0 && !isTodo(c.links.client) ? '<p><a class="btn btn--ghost btn--sm" ' + linkAttrs(c.links.client) + '>' + esc(c.footer.client) + '</a>' +
-            (c.links.orionGuide ? ' <a class="btn btn--ghost btn--sm" href="' + esc(c.links.orionGuide) + '">' + esc(c.header.orionGuide) + '</a>' : '') + '</p>' : '') +
-          '</div></li>';
-      }) + '</ol>' +
-      '<aside class="slab commands reveal"><h3>' + esc(s.commandsTitle) + '</h3>' +
-        '<dl>' + list(s.commands, function (x) {
-          return '<div><dt><code>' + esc(x.cmd) + '</code></dt><dd>' + fmt(x.text) + '</dd></div>';
-        }) + '</dl>' +
-        '<p class="commands__all"><a href="#commands">' + esc(s.commandsAll) + '</a></p>' +
-        '<h4>' + esc(s.chatTitle) + '</h4><p>' + fmt(s.chatTip) + '</p></aside>' +
-    '</div>');
-
-  // Все команды игрока
-  var cm = c.commands;
-  if (cm) {
-    html += section('commands', 'section--alt', head(cm, 'commands') +
-      '<div class="cmdgroups">' + list(cm.groups, function (g) {
-        return '<div class="slab cmdgroup reveal"><h3>' + esc(g.title) + '</h3><dl>' + list(g.items, function (x) {
-          return '<div><dt><code>' + esc(x.cmd) + '</code></dt><dd>' + fmt(x.text) + '</dd></div>';
-        }) + '</dl></div>';
       }) + '</div>');
+    return html;
+  };
+
+  S.factions = function () {
+    var html = '';
+    // Фракции
+    var f = c.factions;
+    html += section('factions', 'section--alt', head(f, 'factions') +
+      '<div class="grid grid--3">' + list(f.items, function (it) {
+        return '<article class="slab faction faction--' + esc(it.id) + ' reveal">' +
+          ph(it.image, 'ph--card') +
+          '<div class="faction__body">' +
+            '<h3><span aria-hidden="true">' + it.icon + '</span> ' + esc(it.name) + '</h3>' +
+            '<p>' + fmt(it.text) + '</p>' +
+            '<dl>' +
+              '<div><dt>' + esc(f.labels.base) + '</dt><dd>' + fmt(it.base) + '</dd></div>' +
+              '<div><dt>' + esc(f.labels.classes) + '</dt><dd class="chips">' + list(it.classes, function (x) { return '<span>' + esc(x) + '</span>'; }) + '</dd></div>' +
+              '<div><dt>' + esc(f.labels.enemy) + '</dt><dd><strong>' + esc(it.enemy) + '</strong></dd></div>' +
+            '</dl>' +
+            (it.extra ? '<p class="faction__extra">' + fmt(it.extra) + '</p>' : '') +
+          '</div></article>';
+      }) + '</div>' +
+      '<div class="balance slab reveal">' +
+        '<h3>' + esc(f.balanceTitle) + '</h3>' +
+        '<div class="balance__bar" aria-hidden="true">' + list(f.shares, function (s) {
+          return '<span class="bg-' + esc(s.id) + '" style="flex:' + Number(s.value) + '"><b>' + esc(s.name) + '</b> ' + esc(s.label) + '</span>';
+        }) + '</div>' +
+        '<p>' + fmt(f.balance) + '</p>' +
+      '</div>');
+    return html;
+  };
+
+  S.classes = function () {
+    var html = '';
+    // Классы
+    var k = c.classes;
+    html += section('classes', '', head(k, 'classes') +
+      '<p class="swipe-hint" aria-hidden="true">' + esc(k.labels.swipe) + '</p>' +
+      '<div class="classes" tabindex="0" aria-label="' + esc(k.title) + '">' + list(k.items, function (it) {
+        var out = it.factions.length === 1 && it.factions[0] === 'outcasts';
+        return '<article class="slab class ' + (out ? 'class--outcasts' : '') + ' reveal">' +
+          '<header><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+            '<div><h3>' + esc(it.name) + '</h3><p class="class__role">' + esc(it.role) + '</p></div></header>' +
+          '<p class="tags">' + list(it.factions, function (id) {
+            return '<span class="tag tag--' + esc(id) + '">' + esc(k.factionNames[id]) + '</span>';
+          }) + '</p>' +
+          '<ul class="stats">' + list(Object.keys(it.stats), function (s) {
+            return '<li><span>' + esc(s) + '</span><i><u style="width:' + Math.min(100, it.stats[s] / k.statMax * 100) + '%"></u></i><b>' + esc(it.stats[s]) + '</b></li>';
+          }) + '</ul>' +
+          '<h4>' + esc(k.labels.skills) + '</h4>' +
+          '<p class="chips chips--skills">' + list(it.skills, function (s) { return '<span>' + esc(s) + '</span>'; }) + '</p>' +
+          '<ul class="proscons">' +
+            list(it.pros, function (p) { return '<li class="pro">' + fmt(p) + '</li>'; }) +
+            list(it.cons, function (p) { return '<li class="con">' + fmt(p) + '</li>'; }) +
+          '</ul></article>';
+      }) + '</div>' +
+      '<p class="note reveal">' + fmt(k.note) + '</p>');
+    return html;
+  };
+
+  S.events = function () {
+    var html = '';
+    // События
+    html += section('events', 'section--alt', head(c.events, 'events') +
+      '<div class="grid grid--4 events">' + list(c.events.items, function (it) {
+        return '<article class="slab event ' + (it.featured ? 'event--featured ' : '') + (it.wide ? 'event--wide ' : '') + 'reveal">' +
+          (it.image ? ph(it.image, 'ph--card') : '') +
+          '<div class="event__body">' +
+            '<div class="event__top"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+            '<div><h3>' + esc(it.name) + '</h3><p class="event__when">' + esc(it.when) + '</p></div></div>' +
+            '<p>' + fmt(it.text) + '</p>' +
+            (it.points ? '<ul class="bullets">' + list(it.points, function (p) { return '<li>' + fmt(p) + '</li>'; }) + '</ul>' : '') +
+          '</div></article>';
+      }) + '</div>' +
+      '<div class="bridge-video" id="bridge-video" hidden></div>');
+    return html;
+  };
+
+  S.dungeon = function () {
+    var html = '';
+    // Подземелье
+    var dg = c.dungeon;
+    if (dg) {
+      html += section('dungeon', '', head(dg, 'dungeon') +
+        '<p class="note reveal dungeon__when">🕕 ' + fmt(dg.when) + '</p>' +
+        '<div class="grid grid--4">' + list(dg.items, function (it) {
+          return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+            '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
+        }) + '</div>' +
+        '<h3 class="dungeon__sub reveal">' + esc(dg.bossesTitle) + '</h3>' +
+        '<div class="bosses reveal">' + list(dg.bosses, function (b) {
+          return '<div class="slab boss"><span class="boss__icon" aria-hidden="true">' + b.icon + '</span><div><b>' + esc(b.name) + '</b><small>' + esc(b.text) + '</small></div></div>';
+        }) + '</div>' +
+        '<p class="note reveal">' + fmt(dg.reward) + '</p>');
+    }
+    return html;
+  };
+
+  S.siege = function () {
+    var html = '';
+    // Осада Британии
+    var sg = c.siege;
+    if (sg) {
+      html += section('siege', 'section--alt', head(sg, 'siege') +
+        '<p class="note reveal dungeon__when">🛡️ ' + fmt(sg.when) + '</p>' +
+        '<div class="grid grid--4">' + list(sg.items, function (it) {
+          return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+            '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
+        }) + '</div>' +
+        '<h3 class="dungeon__sub reveal">' + esc(sg.armyTitle) + '</h3>' +
+        '<div class="bosses reveal">' + list(sg.army, function (b) {
+          return '<div class="slab boss"><span class="boss__icon" aria-hidden="true">' + b.icon + '</span><div><b>' + esc(b.name) + '</b><small>' + esc(b.text) + '</small></div></div>';
+        }) + '</div>' +
+        '<p class="note reveal">' + fmt(sg.marshal) + '</p>' +
+        '<p class="note reveal">' + fmt(sg.reward) + '</p>');
+    }
+    return html;
+  };
+
+  S.updates = function () {
+    var html = '';
+    // Обновления (список выкладывает сервер: updates.json)
+    if (c.updates) {
+      html += section('updates', '', head(c.updates, 'updates') +
+        '<div id="updates-body" aria-live="polite"><p class="live__msg">' + esc(c.updates.loading) + '</p></div>');
+    }
+    return html;
+  };
+
+  S.death = function () {
+    var html = '';
+    // Смерть и долг
+    html += section('death', 'section--alt', '<div class="parchment reveal">' +
+      '<p class="parchment__kicker">' + esc(c.death.kicker) + '</p>' +
+      '<h2 id="death-title">' + esc(c.death.title) + '</h2>' +
+      '<ul>' + list(c.death.items, function (t) { return '<li>' + fmt(t) + '</li>'; }) + '</ul></div>');
+    return html;
+  };
+
+  S.holidays = function () {
+    var html = '';
+    // Праздники
+    html += section('holidays', '', head(hol, 'holidays') +
+      '<ol class="calendar reveal" id="calendar" tabindex="0" aria-label="' + esc(hol.title) + '">' + list(hol.items, function (it, i) {
+        return '<li class="slab holiday" data-i="' + i + '"><span class="holiday__badge"></span>' +
+          '<div class="holiday__icon" aria-hidden="true">' + it.icon + '</div>' +
+          '<h3>' + esc(it.name) + '</h3><p>' + fmt(it.when) + '</p></li>';
+      }) + '</ol>' +
+      '<p class="note reveal">' + fmt(hol.note) + '</p><p class="note note--dim reveal">❄ ' + fmt(hol.weather) + '</p>');
+    return html;
+  };
+
+  S.veterans = function () {
+    var html = '';
+    // Ветераны
+    var v = c.veterans;
+    html += section('veterans', 'section--alt', '<div class="veterans">' +
+      '<div class="reveal">' + '<h2 id="veterans-title">' + esc(v.title) + '</h2>' + ORNAMENT +
+        '<p>' + fmt(v.text) + '</p>' +
+        '<h4>' + esc(v.milestonesLabel) + '</h4>' +
+        '<p class="chips chips--gold">' + list(v.milestones, function (m) { return '<span>' + esc(m) + '</span>'; }) + '</p>' +
+        '<p class="note note--left">' + fmt(v.note) + '</p></div>' +
+      '<div class="reveal">' + ph(v.image, 'ph--box') + '</div></div>');
+    return html;
+  };
+
+  S.start = function () {
+    var html = '';
+    // Как начать
+    var s = c.start;
+    html += section('start', '', head(s, 'start') +
+      '<div class="start">' +
+        '<ol class="steps">' + list(s.steps, function (st, i) {
+          return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span>' +
+            '<div><h3>' + esc(st.title) + '</h3><p>' + fmt(st.text) + '</p>' +
+            (i === 0 && !isTodo(c.links.client) ? '<p><a class="btn btn--ghost btn--sm" ' + linkAttrs(c.links.client) + '>' + esc(c.footer.client) + '</a>' +
+              (c.links.orionGuide ? ' <a class="btn btn--ghost btn--sm" href="' + esc(c.links.orionGuide) + '">' + esc(c.header.orionGuide) + '</a>' : '') + '</p>' : '') +
+            '</div></li>';
+        }) + '</ol>' +
+        '<aside class="slab commands reveal"><h3>' + esc(s.commandsTitle) + '</h3>' +
+          '<dl>' + list(s.commands, function (x) {
+            return '<div><dt><code>' + esc(x.cmd) + '</code></dt><dd>' + fmt(x.text) + '</dd></div>';
+          }) + '</dl>' +
+          '<p class="commands__all"><a href="commands.html">' + esc(s.commandsAll) + '</a></p>' +
+          '<h4>' + esc(s.chatTitle) + '</h4><p>' + fmt(s.chatTip) + '</p></aside>' +
+      '</div>');
+    return html;
+  };
+
+  S.commands = function () {
+    var html = '';
+    // Все команды игрока
+    var cm = c.commands;
+    if (cm) {
+      html += section('commands', 'section--alt', head(cm, 'commands') +
+        '<div class="cmdgroups">' + list(cm.groups, function (g) {
+          return '<div class="slab cmdgroup reveal"><h3>' + esc(g.title) + '</h3><dl>' + list(g.items, function (x) {
+            return '<div><dt><code>' + esc(x.cmd) + '</code></dt><dd>' + fmt(x.text) + '</dd></div>';
+          }) + '</dl></div>';
+        }) + '</div>');
+    }
+    return html;
+  };
+
+  S.rules = function () {
+    var html = '';
+    // Правила
+    html += section('rules', 'section--alt', head(c.rules, 'rules') +
+      '<div class="accordion reveal">' + list(c.rules.items, function (r, i) {
+        return '<details class="slab"><summary><span class="acc__n">' + (i + 1) + '</span>' + esc(r.title) + '</summary><p>' + fmt(r.text) + '</p></details>';
+      }) + '</div>');
+    return html;
+  };
+
+  S.faq = function () {
+    var html = '';
+    // FAQ
+    html += section('faq', '', head(c.faq, 'faq') +
+      '<div class="accordion reveal">' + list(c.faq.items, function (q) {
+        return '<details class="slab"><summary>' + esc(q.q) + '</summary><p>' + fmt(q.a) + '</p></details>';
+      }) + '</div>');
+    return html;
+  };
+
+  // Главная: сервер прямо сейчас (заполняется из stats.json)
+  S.pulse = function () {
+    return '<div class="pulse" id="pulse" hidden><div class="wrap pulse__in" id="pulse-body"></div></div>';
+  };
+  // Главная: справочник
+  S.guide = function () {
+    var g = c.guide;
+    return section('guide', 'section--alt', head(g, 'guide') +
+      '<div class="grid grid--3">' + list(g.items, function (it) {
+        return '<a class="slab tile guide reveal" href="' + esc(it.href) + '"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+          '<h3>' + esc(it.title) + ' →</h3><p>' + fmt(it.text) + '</p></a>';
+      }) + '</div>');
+  };
+
+  var pg = (c.pages && c.pages[PAGE]) || { sections: ['hero'] };
+  var html = '';
+  if (PAGE !== 'home') {
+    html += '<section class="pagehead" id="top"><div class="wrap"><p class="eyebrow">' + esc(c.hero.eyebrow) + '</p>' +
+      '<h1>' + esc(pg.title) + '</h1>' + ORNAMENT + (pg.lead ? '<p class="section__lead">' + fmt(pg.lead) + '</p>' : '') + '</div></section>';
   }
-
-  // Правила
-  html += section('rules', 'section--alt', head(c.rules, 'rules') +
-    '<div class="accordion reveal">' + list(c.rules.items, function (r, i) {
-      return '<details class="slab"><summary><span class="acc__n">' + (i + 1) + '</span>' + esc(r.title) + '</summary><p>' + fmt(r.text) + '</p></details>';
-    }) + '</div>');
-
-  // FAQ
-  html += section('faq', '', head(c.faq, 'faq') +
-    '<div class="accordion reveal">' + list(c.faq.items, function (q) {
-      return '<details class="slab"><summary>' + esc(q.q) + '</summary><p>' + fmt(q.a) + '</p></details>';
-    }) + '</div>');
-
+  pg.sections.forEach(function (k) { if (S[k]) html += S[k](); });
   document.getElementById('main').innerHTML = html;
 
   // Подвал
   var ft = c.footer;
   document.getElementById('footer').innerHTML = '<div class="wrap">' +
-    '<a class="logo" href="#top">' + esc(h.logo) + '</a>' + ORNAMENT +
+    '<a class="logo" href="index.html">' + esc(h.logo) + '</a>' + ORNAMENT +
     // YouTube-канал сервера: значок YouTube + ссылка (нужно для проверки YouTube API у Google)
     '<p class="footer__yt"><a class="yt-link" ' + linkAttrs(c.links.youtube) + '>' +
       '<svg class="yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/>' +
@@ -332,6 +420,31 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
   }
+
+  /* ---------- главная: сервер прямо сейчас ---------- */
+  (function () {
+    var P = c.pulse, box = document.getElementById('pulse-body');
+    if (!P || !box || !c.live) return;
+    var x = new XMLHttpRequest();
+    x.open('GET', c.live.url + '?t=' + Math.floor(Date.now() / 300000));
+    x.timeout = 15000;
+    x.onload = function () {
+      var d;
+      try { if (x.status !== 200) throw 0; d = JSON.parse(x.responseText); } catch (e) { return; }
+      var ago = (Date.now() - new Date(d.updated).getTime()) / 60000;
+      if (!(ago < (d.intervalMinutes || 15) * 2 + 10)) return; // старые данные - не показываем
+      var FID = { order: 'order', chaos: 'chaos', outcast: 'outcasts' }, it = [];
+      it.push('<span class="pulse__on"><i></i>' + esc(P.online) + ': <b>' + d.server.players + '</b> <small>(' + esc(P.peak) + ' ' + d.server.peakAll + ')</small></span>');
+      if (d.siege && d.siege.running) it.push('<span class="pulse__hot">🛡️ ' + esc(P.siegeLive) + '</span>');
+      else if (d.bridge && d.bridge.active) it.push('<span class="pulse__hot">🌉 ' + esc(P.bridgeLive) + '</span>');
+      else if (d.bridge && d.bridge.keepers) it.push('<span>🌉 ' + esc(P.keepers) + ': <span class="tag tag--' + esc(FID[d.bridge.keepers] || d.bridge.keepers) + '">' + esc(d.bridge.keepersName) + '</span></span>');
+      if (d.dungeon && d.dungeon.enabled && d.dungeon.state && d.dungeon.state !== 'idle') it.push('<span class="pulse__hot">🏰 ' + esc(P.dungeon) + ' ' + esc(P.dungeonOpen) + '</span>');
+      it.push('<a href="stats.html">' + esc(P.more) + ' →</a>');
+      box.innerHTML = it.join('');
+      document.getElementById('pulse').hidden = false;
+    };
+    x.send();
+  })();
 
   /* ---------- статистика сервера ---------- */
   (function () {
@@ -631,6 +744,7 @@
 
   function tick() {
     var now = Date.now();
+    if (!timer) { var q = zoned(now); if (serverTime) serverTime.textContent = pad(q.hour) + ':' + pad(q.minute); return; }
     var p = zoned(now);
     var start = zonedToUtc(p.year, p.month, p.day, b.hour, b.minute);
     var end = start + b.durationMin * 60e3;
@@ -696,6 +810,7 @@
     });
     if (!best) return;
     var cal = document.getElementById('calendar');
+    if (!cal) return;
     var el = cal.querySelector('[data-i="' + best.i + '"]');
     el.classList.add('is-next');
     el.querySelector('.holiday__badge').textContent = best.now ? hol.badgeNow : hol.badgeNext;

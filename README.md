@@ -33,6 +33,12 @@
 - `stats.json` — раздел «Сервер сейчас» (онлайн, мост, кампания, рейтинг, мир, подземелье);
 - `updates.json` — раздел «Обновления»: все новости обновлений из игры. Новая новость появится на сайте сама.
 
+## Страницы (2026-12-07)
+Сайт из нескольких страниц: `index.html` (главная) и `classes.html`, `events.html`, `commands.html`, `rules.html`,
+`updates.html`, `stats.html`. Какие разделы на какой странице - `pages` в `js/content.js`; рисует их один `js/main.js`.
+Страницы делает `python3 tools/pages.py` из шапки `index.html` (свои заголовок и описание - список PAGES в скрипте).
+После правки `index.html` (шапки) или PAGES: `python3 tools/pages.py`, затем `node tools/prerender.js`.
+
 ## Поисковики (2026-12-06)
 - `tools/prerender.js` записывает в `index.html` готовую статическую версию страницы (поисковики и превью ссылок не всегда выполняют JavaScript).
   **После каждой правки `js/content.js` запускайте:** `node tools/prerender.js` (нужны Playwright и Chromium; облачная

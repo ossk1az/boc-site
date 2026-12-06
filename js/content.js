@@ -26,18 +26,54 @@ window.content = {
   header: {
     logo: "BRIDGE OF CONFLICT",
     menu: [
-      { text: "О сервере", href: "#about" },
-      { text: "Фракции", href: "#factions" },
-      { text: "Классы", href: "#classes" },
-      { text: "События", href: "#events" },
-      { text: "Подземелье", href: "#dungeon" },
-      { text: "Статистика", href: "#live" },
-      { text: "Обновления", href: "#updates" },
-      { text: "Правила", href: "#rules" }
+      { text: "Как начать", href: "index.html#start", page: "" },
+      { text: "Классы", href: "classes.html", page: "classes" },
+      { text: "События", href: "events.html", page: "events" },
+      { text: "Команды", href: "commands.html", page: "commands" },
+      { text: "Правила", href: "rules.html", page: "rules" },
+      { text: "Обновления", href: "updates.html", page: "updates" },
+      { text: "Статистика", href: "stats.html", page: "stats" }
     ],
     play: "Играть",
     orionGuide: "Гайд: клиент Орион",
     discord: "Discord"
+  },
+
+  /* ---------- СТРАНИЦЫ САЙТА: какие разделы на какой странице (заголовки страниц - для поиска) ---------- */
+  pages: {
+    home: { sections: ["hero", "pulse", "videos", "about", "factions", "start", "guide"] },
+    classes: { title: "Классы", lead: "Шесть классов, готовый набор с первой минуты.", sections: ["classes"] },
+    events: { title: "События", lead: "Битва за мост, осада, подземелье, Разлом, караваны и праздники.", sections: ["events", "siege", "dungeon", "holidays", "veterans"] },
+    commands: { title: "Команды игрока", lead: "Все команды сервера - удобно ставить на кнопки через макрос Say.", sections: ["commands"] },
+    rules: { title: "Правила и вопросы", lead: "Смерть и долг, правила сервера и ответы на частые вопросы.", sections: ["death", "rules", "faq"] },
+    updates: { title: "Обновления", lead: "Что нового на сервере - все обновления по порядку.", sections: ["updates"] },
+    stats: { title: "Статистика", lead: "Онлайн, мост, фракции, кампания, рейтинг и мир - обновляется каждые 15 минут.", sections: ["live"] }
+  },
+
+  /* ---------- ГЛАВНАЯ: сервер прямо сейчас (коротко, из stats.json) ---------- */
+  pulse: {
+    online: "Сейчас в игре",
+    peak: "рекорд",
+    keepers: "Мост держит",
+    bridgeLive: "Идёт Битва за мост!",
+    siegeLive: "Идёт Осада Британии!",
+    dungeon: "Подземелье",
+    dungeonOpen: "открыто",
+    more: "Вся статистика"
+  },
+
+  /* ---------- ГЛАВНАЯ: справочник (ссылки на страницы) ---------- */
+  guide: {
+    title: "Справочник",
+    lead: "Всё о сервере - на отдельных страницах.",
+    items: [
+      { icon: "🗡️", title: "Классы", text: "Воин, Лучник, Маг, Карманник, Убийца, Отравитель: сильные и слабые стороны.", href: "classes.html" },
+      { icon: "🌉", title: "События", text: "Битва за мост, Осада Британии, подземелье, Разлом, караваны, праздники.", href: "events.html" },
+      { icon: "⌨️", title: "Команды", text: "Все команды игрока - для макросов и кнопок.", href: "commands.html" },
+      { icon: "📜", title: "Правила и вопросы", text: "Смерть и долг, правила сервера, частые вопросы.", href: "rules.html" },
+      { icon: "🆕", title: "Обновления", text: "Что нового на сервере - все обновления.", href: "updates.html" },
+      { icon: "📊", title: "Статистика", text: "Онлайн, рейтинг, кампания недели, мир прямо сейчас.", href: "stats.html" }
+    ]
   },
 
   /* ---------- ВИДЕО с YouTube-канала (список собирает tools/videos.py раз в час) ---------- */

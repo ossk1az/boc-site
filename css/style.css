@@ -516,3 +516,18 @@ html.is-modal, html.is-modal body { overflow: hidden; }
 .vid__yt { margin-top: 8px; font-size: .82rem; text-align: center; }
 .bridge-video { max-width: 760px; margin: 40px auto 0; }
 .bridge-video h3 { font-family: var(--head); font-size: 26px; color: var(--gold-hi); text-align: center; margin-bottom: 14px; }
+
+/* ---------- несколько страниц ---------- */
+.pagehead { padding: clamp(48px, 8vw, 88px) 0 8px; text-align: center; }
+.pagehead h1 { font: 700 clamp(2.2rem, 6vw, 3.6rem)/1.1 var(--head); color: var(--gold-hi); }
+.pagehead + .section { padding-top: clamp(28px, 4vw, 44px); }
+.nav a[aria-current="page"] { color: var(--gold-hi); }
+a.guide { display: block; text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; }
+a.guide:hover { border-color: var(--bronze); transform: translateY(-2px); color: var(--text); }
+a.guide h3 { color: var(--gold-hi); }
+.pulse { border-block: 1px solid var(--line); background: var(--bg-alt); }
+.pulse__in { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 28px; padding: 14px 0; font-size: .95rem; }
+.pulse__on i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #6fcf5b; box-shadow: 0 0 8px #6fcf5b; margin-right: 8px; }
+.pulse__on b { color: var(--gold-hi); font-size: 1.1rem; }
+.pulse__on small { color: var(--muted); }
+.pulse__hot { color: var(--fire); font-weight: 600; }
