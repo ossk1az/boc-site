@@ -433,6 +433,7 @@
       try { if (x.status !== 200) throw 0; d = JSON.parse(x.responseText); } catch (e) { return; }
       var ago = (Date.now() - new Date(d.updated).getTime()) / 60000;
       if (!(ago < (d.intervalMinutes || 15) * 2 + 10)) return; // старые данные - не показываем
+      SIEGE = d.siege || null; tick();
       var FID = { order: 'order', chaos: 'chaos', outcast: 'outcasts' }, it = [];
       it.push('<span class="pulse__on"><i></i>' + esc(P.online) + ': <b>' + d.server.players + '</b> <small>(' + esc(P.peak) + ' ' + d.server.peakAll + ')</small></span>');
       if (d.siege && d.siege.running) it.push('<span class="pulse__hot">🛡️ ' + esc(P.siegeLive) + '</span>');
@@ -738,31 +739,57 @@
   var timer = document.getElementById('timer');
   var tLabel = document.getElementById('timer-label');
   var tLocal = document.getElementById('timer-local');
+  var tNote = tLocal && tLocal.parentNode;
   var tCells = [0, 1, 2].map(function (i) { return document.getElementById('t' + i); });
   var serverTime = document.getElementById('server-time');
   var localShown = false;
 
+  // Осада Британии (из stats.json): в её день битвы за мост нет, таймер показывает осаду
+  var SIEGE = null;
+  function dayKey(y, m, d) { var t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()); }
+  function show(left, live, label, note) {
+    var dash = left == null;
+    tCells[0].textContent = dash ? '--' : pad(Math.floor(left / 3600));
+    tCells[1].textContent = dash ? '--' : pad(Math.floor(left % 3600 / 60));
+    tCells[2].textContent = dash ? '--' : pad(left % 60);
+    timer.classList.toggle('is-live', live);
+    tLabel.textContent = label;
+    if (tNote.firstChild) tNote.firstChild.nodeValue = note;
+    if (note !== b.schedule) { tLocal.textContent = ''; localShown = false; }
+  }
   function tick() {
     var now = Date.now();
     if (!timer) { var q = zoned(now); if (serverTime) serverTime.textContent = pad(q.hour) + ':' + pad(q.minute); return; }
     var p = zoned(now);
-    var start = zonedToUtc(p.year, p.month, p.day, b.hour, b.minute);
+    serverTime.textContent = pad(p.hour) + ':' + pad(p.minute);
+    var sg = SIEGE && SIEGE.enabled ? SIEGE : null;
+    var today = dayKey(p.year, p.month, p.day);
+
+    // осада идёт или сегодня её день
+    if (sg && sg.running) { show(null, true, b.siegeLive, b.siegeNote); tLocal.textContent = ''; return; }
+    if (sg && sg.day === today && !sg.done) {
+      var at = sg.at ? new Date(sg.at).getTime() : NaN, from = new Date(sg.from).getTime(), to = new Date(sg.to).getTime();
+      if (!isNaN(at) && now < at) { show(Math.ceil((at - now) / 1000), false, b.siegeNext, b.siegeNote); return; }
+      if (now < from) { show(Math.ceil((from - now) / 1000), false, b.siegeWindow, b.siegeNote); return; }
+      if (now < to + 3600e3) { show(null, false, b.siegeToday, b.siegeNote); return; }
+    }
+
+    // битва за мост: сегодня или ближайший день без осады
+    var start = zonedToUtc(p.year, p.month, p.day, b.hour, b.minute), dayOff = 0;
     var end = start + b.durationMin * 60e3;
-    var live = now >= start && now < end;
-    var target;
-    if (live) target = end;
-    else if (now < start) target = start;
-    else { // сегодня битва прошла — считаем до завтрашней
-      var t = new Date(Date.UTC(p.year, p.month - 1, p.day + 1));
-      target = zonedToUtc(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(), b.hour, b.minute);
+    var live = now >= start && now < end && !(sg && sg.day === today);
+    var target = live ? end : start;
+    if (!live) {
+      while (dayOff < 8) {
+        var t = new Date(Date.UTC(p.year, p.month - 1, p.day + dayOff));
+        var k = dayKey(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
+        target = zonedToUtc(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(), b.hour, b.minute);
+        if (target > now && !(sg && sg.day === k)) break;
+        dayOff++;
+      }
     }
     var left = Math.max(0, Math.ceil((target - now) / 1000));
-    tCells[0].textContent = pad(Math.floor(left / 3600));
-    tCells[1].textContent = pad(Math.floor(left % 3600 / 60));
-    tCells[2].textContent = pad(left % 60);
-    timer.classList.toggle('is-live', live);
-    tLabel.textContent = live ? b.labelLive + ' ' + b.labelLiveSub + ':' : b.labelNext;
-    serverTime.textContent = pad(p.hour) + ':' + pad(p.minute);
+    show(left, live, live ? b.labelLive + ' ' + b.labelLiveSub + ':' : b.labelNext, b.schedule);
 
     if (!localShown) { // показать время битвы по часам посетителя, если оно отличается
       localShown = true;
