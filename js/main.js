@@ -99,6 +99,12 @@
     return html;
   };
 
+  S.fame = function () {
+    // Зал славы (заполняется из stats.json вместе со статистикой; без данных раздел скрыт)
+    if (!c.fame) return '';
+    return section('fame', 'section--alt', head(c.fame, 'fame') + '<div class="live" id="fame-body"></div>').replace('<section ', '<section hidden ');
+  };
+
   S.videos = function () {
     var html = '';
     // Видео (заполняется из data/videos.json; без роликов раздел скрыт)
@@ -561,6 +567,57 @@
       }
       h += '<div class="grid grid--3 live__cards">' + cards + '</div>';
       body.innerHTML = h;
+      fame(d, fn);
+    }
+    // зал славы (пакет 157)
+    function fame(d, fn) {
+      var fb = document.getElementById('fame-body'), F = c.fame, m = d.fame;
+      if (!fb || !F || !m) return;
+      function day(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] : (p.length === 2 ? p[1] + '.' + p[0] : esc(iso)); }
+      function fx(id) { return id ? tag(id, fn[id] || id) : ''; }
+      var out = '';
+      // сезоны
+      var si = m.seasons.length ? list(m.seasons, function (s) {
+        return '<p class="live__row">' + esc(F.seasons.season) + ' <b>' + s.season + '</b></p><ol class="live__top">' + list(s.top, function (p) {
+          return '<li><span class="live__name">' + (p === s.top[0] ? '👑 ' : '') + esc(p.name) + '</span>' + fx(p.faction) + '<b>' + p.points + '</b></li>';
+        }) + '</ol>';
+      }) : '<p class="live__note">' + esc(F.seasons.empty) + '</p>';
+      out += card('👑', F.seasons.title, si);
+      // мост
+      var b = m.bridge, bi = '';
+      if (b.total) {
+        var mx = Math.max(1, b.wins.order, b.wins.chaos, b.wins.outcast);
+        bi += '<p class="live__note">' + esc(F.bridge.wins) + '</p>';
+        ['order', 'chaos', 'outcast'].forEach(function (id) { bi += '<div class="live__line">' + fx(id) + bar(b.wins[id] / mx * 100, id) + '<b>' + b.wins[id] + '</b></div>'; });
+        if (b.wins.draw) bi += '<p class="live__note">' + esc(F.bridge.draw) + ': ' + b.wins.draw + '</p>';
+        bi += '<p class="live__row">' + esc(F.bridge.last) + '</p><ul class="live__points">' + list(b.last, function (x) {
+          return '<li><span>' + day(x.date) + ' · ' + x.order + ':' + x.chaos + (x.loot ? ' · ' + esc(F.bridge.loot) + ' ' + x.loot : '') + (x.hero ? ' <small>' + esc(F.bridge.hero) + ': ' + esc(x.hero) + '</small>' : '') + '</span>' +
+            (x.winner ? fx(x.winner) : '<em>' + esc(F.bridge.draw) + '</em>') + '</li>';
+        }) + '</ul>';
+      } else bi += '<p class="live__note">' + esc(F.bridge.empty) + '</p>';
+      out += card('🌉', F.bridge.title, bi);
+      // недели кампании
+      var wi = m.weeks.length ? '<ul class="live__points">' + list(m.weeks, function (w) {
+        return '<li><span>' + esc(F.weeks.week) + ' ' + day(w.week) + ' <small>' + w.order + '% · ' + w.chaos + '% · ' + w.outcast + '%</small></span>' +
+          (w.winner ? fx(w.winner) : '<em>' + esc(F.weeks.none) + '</em>') + '</li>';
+      }) + '</ul>' : '<p class="live__note">' + esc(F.weeks.empty) + '</p>';
+      out += card('🏴', F.weeks.title, wi);
+      // осады
+      var sg = m.sieges, gi = '';
+      if (sg.total) {
+        gi += '<p class="live__row">' + esc(F.sieges.total) + ': <b>' + sg.total + '</b> · ' + esc(F.sieges.wonCount) + ': <b>' + sg.won + '</b></p>';
+        gi += '<ul class="live__points">' + list(sg.last, function (x) {
+          return '<li><span>' + day(x.date) + ' · ' + esc(x.victory ? F.sieges.won : F.sieges.lost) + ' <small>' + x.minutes + ' ' + esc(F.sieges.min) + ', ' + x.kills + ' ' + esc(F.sieges.kills) + '</small></span>' + fx(x.defenders) + '</li>';
+        }) + '</ul>';
+      } else gi += '<p class="live__note">' + esc(F.sieges.empty) + '</p>';
+      out += card('🛡️', F.sieges.title, gi);
+      // дуэлянты
+      var di = m.duels.length ? '<ul class="live__points">' + list(m.duels, function (x) {
+        return '<li><span>' + day(x.month) + ' · <b>' + esc(x.name) + '</b></span><small>Эло ' + x.elo + '</small></li>';
+      }) + '</ul>' : '<p class="live__note">' + esc(F.duels.empty) + '</p>';
+      out += card('🤺', F.duels.title, di);
+      fb.innerHTML = '<div class="grid grid--3 live__cards">' + out + '</div>' + (m.since ? '<p class="live__note fame__since">' + esc(F.since) + ' ' + day(m.since) + '.' + m.since.slice(0, 4) + '</p>' : '');
+      fb.closest('section').hidden = false;
     }
     function load() {
       var x = new XMLHttpRequest();

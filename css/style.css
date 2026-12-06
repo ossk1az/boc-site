@@ -531,3 +531,6 @@ a.guide h3 { color: var(--gold-hi); }
 .pulse__on b { color: var(--gold-hi); font-size: 1.1rem; }
 .pulse__on small { color: var(--muted); }
 .pulse__hot { color: var(--fire); font-weight: 600; }
+
+/* ---------- зал славы (пакет 157) ---------- */
+.fame__since { margin-top: 14px; text-align: center; }
