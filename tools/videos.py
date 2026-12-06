@@ -46,10 +46,13 @@ def parse(xml):
         title = e.findtext("a:title", "", NS)
         desc = e.findtext("media:group/media:description", "", NS) or ""
         link = (e.find("a:link", NS).get("href") if e.find("a:link", NS) is not None else "") or ""
-        kind = next((k for k, rx in KINDS if rx.search(title + "\n" + desc)), None)
+        desc = desc.split("Bridge of Conflict - PvP-сервер")[0]  # the common footer of every video names the bridge
+        typ = re.search(r"Тип:\s*(.+)", desc)
+        text = typ.group(1) if typ else title + "\n" + desc  # "Тип: ..." of the channel program decides when it is there
+        kind = next((k for k, rx in KINDS if rx.search(text)), None)
         if not vid or not kind:
             continue
-        out.append({"id": vid, "title": title.replace(" | Bridge of Conflict", "").replace("#Shorts", "").strip(),
+        out.append({"id": vid, "title": re.sub(r"\s*\|\s*Bridge of Confli\w*|#Shorts", "", title).strip(),
                     "published": e.findtext("a:published", "", NS), "kind": kind,
                     "short": "/shorts/" in link or "#shorts" in (title + desc).lower()})
     return out
@@ -69,6 +72,10 @@ def main():
     seen = {v["id"]: v for v in old}
     for v in fresh:
         seen[v["id"]] = v
+    feed_ids = set(re.findall(r"<yt:videoId>([\w-]+)</yt:videoId>", xml))
+    for vid in list(seen):
+        if vid in feed_ids and vid not in {v["id"] for v in fresh}:
+            del seen[vid]  # still in the feed but no longer counted as a bridge/siege video
     videos = sorted(seen.values(), key=lambda v: v.get("published", ""), reverse=True)[:KEEP]
     data = {"channel": "https://www.youtube.com/@%s" % HANDLE, "videos": videos}
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
