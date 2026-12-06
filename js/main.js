@@ -22,7 +22,9 @@
   function isTodo(url) { return !url || /^\s*</.test(url); }
   function linkAttrs(url) {
     if (isTodo(url)) return 'href="#" data-todo title="' + esc(c.ui.todoLink) + '"';
-    return 'href="' + esc(url) + '" target="_blank" rel="noopener"';
+    // GoatCounter: нажатия на скачивание лаунчера, Discord и YouTube считаются как события
+    var ev = /BoC-Launcher\.exe/.test(url) ? 'download-launcher' : /discord\./.test(url) ? 'discord' : /youtube\.com/.test(url) ? 'youtube' : '';
+    return 'href="' + esc(url) + '" target="_blank" rel="noopener"' + (ev ? ' data-goatcounter-click="' + ev + '"' : '');
   }
   // Заглушка под картинку: исчезает сама, когда файл появляется в img/
   function ph(image, cls, eager) {
