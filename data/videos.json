@@ -2,6 +2,13 @@
  "channel": "https://www.youtube.com/@bridgeofconflict",
  "videos": [
   {
+   "id": "R0zYItwhjB4",
+   "title": "Битва за мост: Орден против Хаоса в 102 секунды",
+   "published": "2026-12-08T17:19:48+00:00",
+   "kind": "bridge",
+   "short": true
+  },
+  {
    "id": "z3pL0alSc8s",
    "title": "Bridge of Conflict - нам 1 месяц! Лучшие бои и наши цифры",
    "published": "2026-12-08T10:11:56+00:00",
