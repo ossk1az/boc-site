@@ -1,0 +1,47 @@
+# By hand (Actions -> Publish launcher -> Run workflow): publishes the files of the branch launcher-release as the latest
+# client release - the launcher + manifest.json (the client files stay in the older releases the manifest points to).
+# Package 175 of Bridge of Conflict: a release without the PC. A draft first, then the latest: launchers never see a
+# release without manifest.json.
+name: Publish launcher
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: launcher-release
+      - name: check the files
+        run: |
+          set -e
+          TAG=$(tr -d ' \r\n' < tag.txt)
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          python3 - "$TAG" <<'PY'
+          import hashlib, json, sys
+          tag = sys.argv[1]
+          m = json.load(open("manifest.json", encoding="utf-8"))
+          exe = open("BoC-Launcher.exe", "rb").read()
+          l = m["launcher"]
+          assert m["tag"] == tag, "manifest tag %s != %s" % (m["tag"], tag)
+          assert l["url"].endswith("/download/%s/BoC-Launcher.exe" % tag), "launcher url: " + l["url"]
+          assert l["sha256"] == hashlib.sha256(exe).hexdigest() and l["size"] == len(exe), "the launcher is not the one of the manifest"
+          print("OK:", tag, "launcher", l["version"], len(m["files"]), "files")
+          PY
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "The release $TAG already exists - nothing to do."; exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: publish
+        run: |
+          set -e
+          cp BoC-Launcher.exe BridgeOfConflict.exe
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target main --title "Bridge of Conflict - клиент $TAG" \
+            --notes-file notes.txt --draft BoC-Launcher.exe BridgeOfConflict.exe manifest.json
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          echo "Published: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
