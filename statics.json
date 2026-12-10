@@ -1,0 +1,4 @@
+{"version":1,"created":"2026-12-10T16:54:11Z","files":[
+{"path":"statics0.mul","size":22650376,"sha256":"6f6486752415d8ed6c6e8c702a19235a924eafe3a3e534ad63e5b96115705004","url":"https://raw.githubusercontent.com/ossk1az/boc-site/1e11158ae20c130382fdfabbd40d077244d9dcf9/statics0.mul.gz","gz":6681270},
+{"path":"staidx0.mul","size":4718592,"sha256":"09fe8f2d60af68c34271596fbf5f83a78ecc0961c7b16fcaed4a89121754513d","url":"https://raw.githubusercontent.com/ossk1az/boc-site/1e11158ae20c130382fdfabbd40d077244d9dcf9/staidx0.mul.gz","gz":947409}
+]}
