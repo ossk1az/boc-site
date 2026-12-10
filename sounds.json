@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "created": "2026-12-10T21:51:38Z",
+ "sounds": [
+  {
+   "id": 2000,
+   "name": "firstblood",
+   "size": 65454,
+   "sha256": "2f39b39dc2be4347f27beee60a566f4f6bb213765f334b3f303bc297d6afc309",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/firstblood.wav.gz",
+   "gz": 57127
+  },
+  {
+   "id": 2001,
+   "name": "multikill",
+   "size": 84908,
+   "sha256": "14b156f0ff80b5715b484995091468265b53978d0db27050e650f60387000b79",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/multikill.wav.gz",
+   "gz": 69066
+  },
+  {
+   "id": 2002,
+   "name": "triplekill",
+   "size": 72608,
+   "sha256": "38e0b853eb14617e8a34d989c15dd83351dfb437d6f5aa38cfffccd4a55b9438",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/triplekill.wav.gz",
+   "gz": 64413
+  },
+  {
+   "id": 2003,
+   "name": "megakill",
+   "size": 78252,
+   "sha256": "07779b662052dd4b052168f8ed1adf82e497c822e477bf3e38e14327a12ae845",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/megakill.wav.gz",
+   "gz": 65874
+  },
+  {
+   "id": 2004,
+   "name": "ultrakill",
+   "size": 87852,
+   "sha256": "76a7697352c99927929295ea68720c7604f749cdb8ff63afcba0273ad4432f38",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/ultrakill.wav.gz",
+   "gz": 77825
+  },
+  {
+   "id": 2005,
+   "name": "monsterkill",
+   "size": 181020,
+   "sha256": "254f7c7d12a6ce25c1b41583074fe7f68e403891d4a8be789ee425abdf735a6e",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/monsterkill.wav.gz",
+   "gz": 162058
+  },
+  {
+   "id": 2006,
+   "name": "rampage",
+   "size": 76320,
+   "sha256": "591a640f516cb2bb32a71b03e5325148f190490454e44779820948f7c0c529fe",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/rampage.wav.gz",
+   "gz": 65712
+  },
+  {
+   "id": 2007,
+   "name": "dominating",
+   "size": 69164,
+   "sha256": "3534213ce714f4bf1a111bd0fd4c9b1ef6a548491ed003fc3d11e336b3f7a9a1",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/dominating.wav.gz",
+   "gz": 56731
+  },
+  {
+   "id": 2008,
+   "name": "winner",
+   "size": 133164,
+   "sha256": "af01eaf6a77e57db37f1d2ece2c01f87ab4b86ee959c47bc34190377780d3703",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/836e14319f3c837f000a431832d73fe37c083e83/winner.wav.gz",
+   "gz": 121121
+  }
+ ]
+}
