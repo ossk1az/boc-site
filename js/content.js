@@ -558,7 +558,7 @@ window.content = {
           { cmd: "[smoke / [дым", text: "бросить дымовую шашку из рюкзака" },
           { cmd: "[track / [след", text: "лучник: выследить ближайшего врага в тени — метка на 30 с, союзникам рядом наводка" },
           { cmd: "[flare / [сигнал", text: "лучник: сигнальная стрела в точку (до 12 клеток) раскрывает спрятавшихся врагов рядом; раз в 30 с" },
-          { cmd: "[drink heal", text: "выпить лучшее лечебное зелье из рюкзака; так же `cure`, `refresh`, `mana`, `strength`, `agility`, `explosion`, `nightsight`" },
+          { cmd: "[drink heal", text: "выпить лучшее лечебное зелье из рюкзака; так же `cure`, `refresh`, `mana`, `strength`, `agility`, `explosion`, `nightsight`, `invisibility` (невидимость, Орден и Хаос)" },
           { cmd: "[drink greater heal", text: "выпить зелье только указанной силы (`lesser`, `greater`, `total`)" },
           { cmd: "[bandageself", text: "наложить бинт на себя" }
         ]
