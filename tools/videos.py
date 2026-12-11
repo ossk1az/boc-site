@@ -8,6 +8,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -21,10 +23,24 @@ KINDS = [("siege", re.compile(r"осад|ОсадаБритании|Ч[её]рн
          ("bridge", re.compile(r"мост|БитваЗаМост|жаровн|Wyrm|вирм|Хранител\w* моста", re.I))]
 
 
-def get(url):
+def transient(e):
+    """A 5xx, 429 or network error: YouTube's feed gives these now and then, and they pass by themselves."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500 or e.code == 429
+    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
+def get(url, tries=4):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site videos list)", "Accept-Language": "ru"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            if not transient(e) or i == tries - 1:
+                raise
+            print("%s: %s, again in %ds" % (url, e, 15 * (i + 1)), file=sys.stderr)
+            time.sleep(15 * (i + 1))
 
 
 def channel_id():
@@ -62,8 +78,15 @@ def parse(xml):
 
 def main():
     a = sys.argv[1:]
-    xml = open(a[1], encoding="utf-8").read() if len(a) == 2 and a[0] == "--feed" else \
-        get("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel_id())
+    try:
+        xml = open(a[1], encoding="utf-8").read() if len(a) == 2 and a[0] == "--feed" else \
+            get("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel_id())
+    except Exception as e:
+        if not transient(e):
+            raise
+        # YouTube is down for a while: keep the list as it is, the next hourly run updates it
+        print("::warning::YouTube feed unavailable (%s), data/videos.json left as it is" % e)
+        return
     fresh = parse(xml)
     old = []
     if os.path.exists(OUT):
