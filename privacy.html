@@ -33,7 +33,7 @@
     </div>
     <main class="doc">
       <h1>Политика конфиденциальности</h1>
-      <p class="doc__date">Действует с 23 ноября 2026 года, редакция от 27 ноября 2026 года</p>
+      <p class="doc__date">Действует с 23 ноября 2026 года, редакция от 11 декабря 2026 года</p>
 
       <h2>Кто мы</h2>
       <p>Bridge of Conflict — бесплатный фанатский сервер Ultima Online. Этот сайт, игровой сервер и YouTube-канал сервера
@@ -46,7 +46,7 @@
       <ul>
         <li>Приложение получает доступ только к одному аккаунту — YouTube-каналу сервера, которым владеет администратор.
         Посторонние пользователи в нём не входят и своих данных не передают.</li>
-        <li>Оно использует доступ только чтобы загружать ролики, задавать их названия, описания и видимость.</li>
+        <li>Оно использует доступ только чтобы загружать ролики, задавать их названия, описания и видимость и раскладывать ролики по плейлистам канала.</li>
         <li>Токен доступа хранится только на компьютере сервера, который монтирует ролики, и никому не передаётся.</li>
         <li>Приложение не собирает, не продаёт и не передаёт данные зрителей YouTube.</li>
         <li>Доступ можно отозвать в любой момент на странице <a href="https://myaccount.google.com/permissions">настроек безопасности Google</a>.</li>
@@ -76,6 +76,7 @@
       <h2>Игровой сервер и сайт</h2>
       <ul>
         <li>Для игры сервер хранит имя учётной записи, хеш пароля и игровые данные персонажей. Они не передаются третьим лицам.</li>
+        <li>День рождения игрок указывает по желанию командой в игре: сервер хранит только день и месяц (без года), чтобы поздравить и вручить подарок. В этот день имя игрового персонажа объявляется в игре и в Discord сервера. Удалить дату можно по просьбе администратору.</li>
         <li>Сайт считает посещения сервисом GoatCounter (goatcounter.com): без cookie и без сохранения IP-адреса,
         только страница, источник перехода, браузер, размер экрана и страна. Также считаются нажатия на «Скачать лаунчер», Discord и YouTube.</li>
         <li>Сайт не использует собственные cookie. Он размещён на GitHub Pages и загружает шрифты Google Fonts,
@@ -94,7 +95,7 @@
       server's own tool: it records in-game fights with the server's camera, edits them into videos and uploads them to the
       server's <b>own</b> YouTube channel through the YouTube API Services. It is authorised only by the channel owner; no other
       user signs in to it. The access token is stored only on the server's editing computer and is never shared. The application
-      uses YouTube access only to upload videos and set their titles, descriptions and privacy; it does not collect, sell or share
+      uses YouTube access only to upload videos, set their titles, descriptions and privacy and add them to the channel's own playlists; it does not collect, sell or share
       any data of YouTube viewers. The videos show only in-game character names and actions. Access can be revoked at any time at
       <a href="https://myaccount.google.com/permissions">Google account permissions</a>. See also the
       <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
@@ -108,7 +109,7 @@
       <h3>Data we store, retention and deletion</h3>
       <ul>
         <li><b>What is stored:</b> only the OAuth access token (on the server's editing computer, in a file readable by its
-        owner only) and an upload log: the ID, title and time of each uploaded video. No other data is requested from or
+        owner only) and an upload log: the ID, title and time of each uploaded video, and the IDs of the channel's own playlists. No other data is requested from or
         stored by the YouTube API Services.</li>
         <li><b>How long:</b> the token is kept until the channel owner revokes access; the upload log is kept for at most
         30 days and then deleted.</li>
