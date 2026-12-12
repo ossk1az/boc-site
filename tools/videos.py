@@ -24,9 +24,10 @@ KINDS = [("siege", re.compile(r"осад|ОсадаБритании|Ч[её]рн
 
 
 def transient(e):
-    """A 5xx, 429 or network error: YouTube's feed gives these now and then, and they pass by themselves."""
+    """A 5xx, 403, 429 or network error: YouTube's feed gives these now and then (403 when it briefly blocks
+    GitHub's servers), and they pass by themselves. A 404 (wrong channel id) is not one."""
     if isinstance(e, urllib.error.HTTPError):
-        return e.code >= 500 or e.code == 429
+        return e.code >= 500 or e.code in (403, 429)
     return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError))
 
 
