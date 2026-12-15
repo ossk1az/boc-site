@@ -17,6 +17,7 @@
       .replace(/\{server\}/g, c.links.server);
     return esc(t)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
       .replace(/&lt;ЗАПОЛНИТЬ[^&]*&gt;(:&lt;[^&]*&gt;)?/g, '<mark class="todo">$&</mark>');
   }
   function isTodo(url) { return !url || /^\s*</.test(url); }
@@ -236,6 +237,39 @@
         '<p class="note reveal">' + fmt(sg.marshal) + '</p>' +
         '<p class="note reveal">' + fmt(sg.reward) + '</p>');
     }
+    return html;
+  };
+
+  S.houses = function () {
+    var ho = c.houses;
+    if (!ho) return '';
+    var html = section('houses', '', head(ho, 'houses') +
+      '<div class="houses__intro">' + ph(ho.image, 'ph--box reveal') +
+      '<div class="grid grid--2">' + list(ho.items, function (it) {
+        return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+          '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
+      }) + '</div></div>' +
+      '<h3 class="dungeon__sub reveal">' + esc(ho.plotsTitle) + '</h3>' +
+      '<div class="grid grid--3">' + list(ho.plots, function (p) {
+        return '<article class="slab tile plot reveal"><h3>' + esc(p.name) + ' <small>' + esc(p.size) + '</small></h3>' +
+          '<p class="plot__count">' + esc(p.count) + '</p><p>' + esc(p.foundation) + '</p>' +
+          '<p class="plot__price">' + esc(p.price) + ' <small>золотых</small></p><p class="plot__ready">' + esc(p.ready) + '</p></article>';
+      }) + '</div>' +
+      '<p class="note reveal">' + fmt(ho.plotsNote) + '</p>' +
+      '<h3 class="dungeon__sub reveal">' + esc(ho.customTitle) + '</h3>' +
+      '<div class="slab reveal houses__custom"><ul class="bullets">' + list(ho.custom, function (t) { return '<li>' + fmt(t) + '</li>'; }) + '</ul></div>');
+    html += section('houses-ready', 'section--alt', head({ title: ho.readyTitle, lead: ho.readyLead }, 'houses-ready') +
+      list(ho.groups, function (g) {
+        return '<h3 class="dungeon__sub reveal">' + esc(g.title) + '</h3>' +
+          '<div class="houses">' + list(g.houses, function (h) {
+            return '<figure class="slab house reveal"><img src="img/houses/' + esc(h.img) + '.webp" alt="' + esc(h.name) + '" loading="lazy" decoding="async">' +
+              '<figcaption><b>' + esc(h.name) + '</b><span class="house__meta">' + esc(h.size) + ' · ' + esc(h.price) + ' золотых</span></figcaption></figure>';
+          }) + '</div>';
+      }));
+    html += section('houses-buy', '', head({ title: ho.stepsTitle }, 'houses-buy') +
+      '<ol class="steps houses__steps">' + list(ho.steps, function (st, i) {
+        return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span><div><p>' + fmt(st) + '</p></div></li>';
+      }) + '</ol>');
     return html;
   };
 
