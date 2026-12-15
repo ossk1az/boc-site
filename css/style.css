@@ -544,6 +544,13 @@ a.guide h3 { color: var(--gold-hi); }
 .houses__route .ph--box img { object-fit: cover; }
 .houses__route .steps { margin: 0; }
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
+.houses__pics { margin-bottom: 20px; }
+.houses__pics .ph--box { aspect-ratio: 1 / 1; }
+.houses__pics .ph--box img { object-fit: contain; background: #1a1714; }
+.houses__strip { margin: 12px auto 16px; border: 1px solid var(--line); border-radius: 4px; max-width: 1000px; }
+.houses__strip.ph--rare { aspect-ratio: 1360 / 380; }
+.houses__strip.ph--plants { aspect-ratio: 960 / 340; max-width: 760px; }
+.houses__strip img { object-fit: contain; }
 .plot h3 small { font: 600 1rem/1 var(--body); color: var(--muted); margin-left: 6px; }
 .plot { padding: 22px; }
 .plot p { color: var(--muted); font-size: .95rem; margin-top: 6px; }

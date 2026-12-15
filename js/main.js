@@ -276,6 +276,33 @@
       '<ol class="steps houses__steps">' + list(ho.steps, function (st, i) {
         return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span><div><p>' + fmt(st) + '</p></div></li>';
       }) + '</ol>');
+    // 212: обстановка, редкий декор, живые растения
+    if (ho.shops) {
+      html += section('houses-furnish', 'section--alt', head({ title: ho.furnishTitle, lead: ho.furnishLead }, 'houses-furnish') +
+        '<div class="grid grid--2 houses__pics">' + list(ho.furnishImages, function (im) { return ph(im, 'ph--box reveal'); }) + '</div>' +
+        '<div class="grid grid--3">' + list(ho.shops, function (it) {
+          return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
+            '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p><p class="plot__price">' + esc(it.price) + ' <small>золотых</small></p></article>';
+        }) + '</div>' +
+        '<h3 class="dungeon__sub reveal">' + esc(ho.placeTitle) + '</h3>' +
+        '<ol class="steps houses__steps">' + list(ho.place, function (st, i) {
+          return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span><div><p>' + fmt(st) + '</p></div></li>';
+        }) + '</ol>' +
+        '<h3 class="dungeon__sub reveal" id="houses-rare">' + esc(ho.rareTitle) + '</h3>' +
+        '<p class="note reveal">' + fmt(ho.rareLead) + '</p>' + ph(ho.rareImage, 'ph--rare reveal houses__strip') +
+        '<div class="slab reveal houses__custom"><ul class="bullets">' + list(ho.rareHow, function (t) { return '<li>' + fmt(t) + '</li>'; }) + '</ul></div>');
+      html += section('houses-plants', '', head({ title: ho.plantsTitle, lead: ho.plantsLead }, 'houses-plants') +
+        ph(ho.plantsImage, 'ph--plants reveal houses__strip') +
+        '<p class="note reveal">' + fmt(ho.plantsBuy) + '</p>' +
+        '<ol class="steps houses__steps">' + list(ho.plantsSteps, function (st, i) {
+          return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span><div><p>' + fmt(st) + '</p></div></li>';
+        }) + '</ol>' +
+        '<h3 class="dungeon__sub reveal">' + esc(ho.careTitle) + '</h3>' +
+        '<div class="grid grid--2">' + list(ho.care, function (it) {
+          return '<article class="slab tile reveal"><h3>' + esc(it.name) + '</h3><p>' + fmt(it.text) + '</p></article>';
+        }) + '</div>' +
+        '<p class="note reveal">' + fmt(ho.plantsNote) + '</p>');
+    }
     return html;
   };
 
