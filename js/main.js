@@ -249,6 +249,12 @@
         return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
           '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p></article>';
       }) + '</div></div>' +
+      (ho.route ? '<h3 class="dungeon__sub reveal" id="houses-route">' + esc(ho.routeTitle) + '</h3>' +
+        '<div class="houses__route">' + ph(ho.routeImage, 'ph--box reveal') +
+        '<ol class="steps houses__steps">' + list(ho.route, function (st, i) {
+          return '<li class="slab step reveal"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span><div><p>' + fmt(st) + '</p></div></li>';
+        }) + '</ol></div>' +
+        '<p class="note reveal">' + fmt(ho.routeNote) + '</p>' : '') +
       '<h3 class="dungeon__sub reveal">' + esc(ho.plotsTitle) + '</h3>' +
       '<div class="grid grid--3">' + list(ho.plots, function (p) {
         return '<article class="slab tile plot reveal"><h3>' + esc(p.name) + ' <small>' + esc(p.size) + '</small></h3>' +
