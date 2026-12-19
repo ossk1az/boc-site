@@ -161,6 +161,7 @@
           id: "ninjitsu", icon: "🥷", title: "Ninjitsu",
           lead: "The magic of the **Outcasts**: the Assassin has Ninjitsu 150, the Pickpocket and the Poisoner 100. Every Outcast gets the Book of Ninjitsu; a lost one comes back at login.",
           rules: [
+            "**Every move works in an Animal Form** - Ninjitsu and weapon moves, in any form. No stealing in a form.",
             "**The moves** (Backstab, Surprise Attack, Focus Attack, Ki Attack, Death Strike) are turned on in the book and fire with your next weapon hit; the mana is spent at the hit.",
             "**Backstab and Surprise Attack - only from hiding** (Hiding or Stealth).",
             "The horse of an Outcast goes into the shadow when you hide or take an animal form, and comes back by itself when you are seen again and 10 seconds out of combat.",
@@ -169,7 +170,7 @@
             "Ninja spells can be cast on the move."
           ],
           spells: [
-            { name: "Animal Form", words: "a form", mana: 10, skill: 0, text: "An animal of your choice, the higher the skill, the wider the choice. Fast running: Grey Wolf, Forest Ostard, Llama, Bake Kitsune, Unicorn, Ki-Rin; Rat and Rabbit help to sneak, Ferret - to steal." },
+            { name: "Animal Form", words: "a form", mana: 10, skill: 0, text: "An animal of your choice, the higher the skill, the wider the choice. Fast running: Grey Wolf, Forest Ostard, Llama, Bake Kitsune, Unicorn, Ki-Rin; Rat and Rabbit help to sneak. No stealing in a form." },
             { name: "Mirror Image", words: "a double", mana: 10, skill: 20, text: "A double next to you for 55 seconds (about 67 for the Assassin): it distracts the enemies. Takes one follower slot." },
             { name: "Focus Attack", words: "a move", mana: 10, skill: 30, text: "A stronger hit: +23% damage at Ninjitsu 100, +52% at 150; the weapon properties (Hit Lightning and others) fire more often." },
             { name: "Backstab", words: "a move", mana: 30, skill: 40, text: "A hit from hiding: +28% damage at Ninjitsu 100, +42% at 150. Then no stealth for 5 seconds." },
