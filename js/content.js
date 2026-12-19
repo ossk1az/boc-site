@@ -30,6 +30,7 @@ window.content = {
     menu: [
       { text: "Как начать", href: "ru.html#start", page: "" },
       { text: "Классы", href: "classes.html", page: "classes" },
+      { text: "Магия", href: "magic.html", page: "magic" },
       { text: "События", href: "events.html", page: "events" },
       { text: "Дома", href: "houses.html", page: "houses" },
       { text: "Команды", href: "commands.html", page: "commands" },
@@ -46,6 +47,7 @@ window.content = {
   pages: {
     home: { sections: ["hero", "pulse", "videos", "about", "factions", "start", "guide"] },
     classes: { title: "Классы", lead: "Шесть классов, готовый набор с первой минуты.", sections: ["classes"] },
+    magic: { title: "Магия классов", lead: "Рыцарство Воина и Некромантия Мага: все заклинания и правила сервера.", sections: ["magic"] },
     events: { title: "События", lead: "Битва за мост, осада, подземелье, Разлом, караваны и праздники.", sections: ["events", "siege", "dungeon", "holidays", "veterans"] },
     houses: { title: "Дома", lead: "Поселение «Перемирье»: участки, свой дом из фундамента и готовые дома с ценами, мебель, сад и живые растения.", sections: ["houses"] },
     commands: { title: "Команды игрока", lead: "Все команды сервера - удобно ставить на кнопки через макрос Say.", sections: ["commands"] },
@@ -66,12 +68,91 @@ window.content = {
     more: "Вся статистика"
   },
 
+  /* ---------- МАГИЯ КЛАССОВ (страница magic.html): Рыцарство Воина и Некромантия Мага ----------
+     Цифры - для навыков класса (Chivalry 100 у Воина; Necromancy 100 и Spirit Speak 100 у Мага). */
+  magic: {
+    title: "Магия классов",
+    lead: "Рыцарство Воина и Некромантия Мага: все заклинания, их цена и правила сервера.",
+    labels: { rules: "Правила сервера", spell: "Заклинание", words: "Слова силы", mana: "Мана", skill: "Навык", reagents: "Реагенты", effect: "Что делает", tips: "Как играть" },
+    schools: [
+      {
+        id: "chivalry", icon: "⚔️", title: "Рыцарство (Chivalry)",
+        lead: "Магия **Воина**: Chivalry 100. Книга рыцаря выдаётся вместе с набором класса, потерянная возвращается при входе в игру.",
+        rules: [
+          "**Очки десятины не нужны** - заклинания тратят только ману.",
+          "**Карма у всех одинаковая** (10000): сила заклинаний не зависит от вашей кармы, все цифры ниже - для любого Воина.",
+          "**Sacred Journey (телепорт) закрыт** - его нет в книге.",
+          "**Close Wounds - только вне боя**: 10 секунд без ударов и урона и у вас, и у того, кого лечите (бой с монстрами тоже считается).",
+          "**Enemy of One - только против монстров**: против игроков, их питомцев, призванных существ и спутников бонуса нет.",
+          "Заклинания рыцаря можно читать на ходу."
+        ],
+        spells: [
+          { name: "Close Wounds", words: "Obsu Vulni", mana: 10, skill: 0, text: "Лечит себя или союзника на 33-35. Только вне боя." },
+          { name: "Cleanse by Fire", words: "Expor Flamus", mana: 10, skill: 5, text: "Снимает яд с себя или союзника." },
+          { name: "Remove Curse", words: "Extermo Vomica", mana: 20, skill: 5, text: "Снимает все проклятия: Clumsy, Weaken, Feeblemind, Curse, проклятия некроманта." },
+          { name: "Consecrate Weapon", words: "Consecrus Arma", mana: 10, skill: 15, text: "10 секунд оружие бьёт по самому слабому сопротивлению цели." },
+          { name: "Divine Fury", words: "Divinum Furis", mana: 15, skill: 25, text: "Полная выносливость и на 20 секунд +10% к попаданию, скорости удара и урону, но -20% к защите." },
+          { name: "Dispel Evil", words: "Dispiro Malas", mana: 10, skill: 35, text: "В радиусе 8: развеивает призванных существ (не поднятую нежить), злые монстры убегают; у игрока в облике некроманта может отнять 5 маны и выносливости." },
+          { name: "Enemy of One", words: "Forul Solum", mana: 20, skill: 45, text: "Около 3 минут: +50% урона по выбранному виду монстров, но такие монстры бьют вас вдвое сильнее." },
+          { name: "Holy Light", words: "Augus Luminos", mana: 10, skill: 55, text: "Вспышка: 20-22 урона энергией всем врагам в радиусе 3." },
+          { name: "Noble Sacrifice", words: "Dium Prostra", mana: 20, skill: 65, text: "В радиусе 3: воскрешает, лечит от яда, снимает проклятия и лечит союзников на 20-22. Цена - у вас остаётся 1 жизнь, 1 мана и 1 выносливость." }
+        ],
+        tips: [
+          "Перед сближением: **Consecrate Weapon** + **Divine Fury** - самый сильный урон Воина.",
+          "Отравили - **Cleanse by Fire**, прокляли маг или некромант - **Remove Curse**.",
+          "**Close Wounds** - между боями: отошли, 10 секунд без урона, вылечились.",
+          "**Holy Light** - против толпы и спутников вокруг.",
+          "**Enemy of One** - на охоте и в подземелье, против игроков не работает."
+        ]
+      },
+      {
+        id: "necromancy", icon: "💀", title: "Некромантия (Necromancy)",
+        lead: "Вторая школа **Мага**: Necromancy 100 и Spirit Speak 100 (сила проклятий). Книга некроманта (благословлённая, не выпадает при смерти) выдаётся с набором класса.",
+        rules: [
+          "**Exorcism закрыт** - в книге 16 заклинаний.",
+          "**Animate Dead - не больше 2 мёртвых слуг.** Поднимаете третьего - самый старый рассыпается.",
+          "**Vengeful Spirit - один ревенант** за раз.",
+          "**Облики** (Lich, Wraith, Vampiric Embrace, Horrific Beast) работают как обычно. Коня в облике нет: он уходит в тень и возвращается сам, когда вы снова в человеческом облике и 10 секунд вне боя.",
+          "**Реагенты некроманта** (Bat Wing, Grave Dust, Daemon Blood, Nox Crystal, Pig Iron) - у торговца по 1 золотому и наборами в обелиске. В наборе Мага - по 50 штук.",
+          "Призванные существа входят в общий лимит слуг."
+        ],
+        spells: [
+          { name: "Curse Weapon", words: "An Sanct Gra Char", mana: 7, skill: 0, reagents: "Pig Iron", text: "30 секунд удары вашим оружием лечат вас на 50% нанесённого урона." },
+          { name: "Pain Spike", words: "In Sar", mana: 5, skill: 20, reagents: "Grave Dust, Pig Iron", text: "Прямой урон, броня не помогает (около 18 по Воину). Если цель проживёт 10 секунд, урон вернётся. Повтор в эти 10 секунд: 3-7 урона, и возврат откладывается на 2 секунды. Хорош, чтобы добить." },
+          { name: "Corpse Skin", words: "In Agle Corp Ylem", mana: 11, skill: 20, reagents: "Bat Wing, Grave Dust", text: "Проклятие от 40 секунд: у цели -15 к сопротивлению огню и яду (+10 к физике и холоду). Затем бейте огнём и ядом." },
+          { name: "Evil Omen", words: "Pas Tym An Sanct", mana: 11, skill: 20, reagents: "Bat Wing, Nox Crystal", text: "Около 9 секунд: следующий урон по цели +25% (яд - на уровень сильнее), её Resisting Spells считается равным 50." },
+          { name: "Blood Oath", words: "In Jux Mani Xen", mana: 13, skill: 20, reagents: "Daemon Blood", text: "Клятва крови: часть урона, который цель наносит вам, получает она сама. Против бойца ближнего боя." },
+          { name: "Wraith Form", words: "Rel Xen Um", mana: 17, skill: 20, reagents: "Nox Crystal, Pig Iron", text: "Облик призрака: +15 к физике, -5 к огню и энергии; удары крадут ману у цели (до 20%)." },
+          { name: "Mind Rot", words: "Wis An Ben", mana: 17, skill: 30, reagents: "Bat Wing, Pig Iron, Daemon Blood", text: "Заклинания цели стоят на 25% больше маны (у монстров - вдвое), от 20 секунд. Против магов." },
+          { name: "Summon Familiar", words: "Kal Xen Bal", mana: 17, skill: 30, reagents: "Bat Wing, Grave Dust, Daemon Blood", text: "Фамильяр-помощник: Horde Minion, Shadow Wisp, Dark Wolf, Death Adder или Vampire Bat." },
+          { name: "Animate Dead", words: "Uus Corp", mana: 23, skill: 40, reagents: "Grave Dust, Daemon Blood", text: "Поднимает труп монстра слугой; чем сильнее был монстр, тем сильнее нежить. Не больше 2." },
+          { name: "Horrific Beast", words: "Rel Xen Vas Bal", mana: 11, skill: 40, reagents: "Bat Wing, Daemon Blood", text: "Облик зверя: +25% к урону оружием и быстрое восстановление жизни." },
+          { name: "Poison Strike", words: "In Vas Nox", mana: 17, skill: 50, reagents: "Nox Crystal", text: "Взрыв яда по цели и всем рядом с ней (радиус 2): чем дальше от цели, тем меньше урон." },
+          { name: "Wither", words: "Kal Vas An Flam", mana: 23, skill: 60, reagents: "Nox Crystal, Grave Dust, Pig Iron", text: "Волна холода вокруг вас (радиус 4): около 30 урона каждому врагу. Против толпы и спутников." },
+          { name: "Strangle", words: "In Bal Nox", mana: 29, skill: 65, reagents: "Daemon Blood, Nox Crystal", text: "Удушье: урон ядом по тикам; чем меньше у цели выносливости, тем сильнее. Против убегающих." },
+          { name: "Lich Form", words: "Rel Xen Corp Ort", mana: 23, skill: 70, reagents: "Grave Dust, Daemon Blood, Nox Crystal", text: "Облик лича: быстрое восстановление маны (+13), +10 к холоду и яду, -10 к огню, но жизнь медленно тает." },
+          { name: "Vengeful Spirit", words: "Kal Xen Bal Beh", mana: 41, skill: 80, reagents: "Bat Wing, Grave Dust, Pig Iron", text: "Ревенант преследует выбранную цель и бьёт её. Один за раз." },
+          { name: "Vampiric Embrace", words: "Rel Xen An Sanct", mana: 23, skill: 99, reagents: "Bat Wing, Nox Crystal, Pig Iron", text: "Облик вампира: удары лечат вас на 20% урона, +15 к восстановлению выносливости, +3 к мане, -25 к огню." }
+        ],
+        tips: [
+          "Связка против Воина: **Corpse Skin** и **Evil Omen**, затем Flame Strike или **Poison Strike**.",
+          "Боец ближнего боя рядом - **Blood Oath**: пусть бьёт сам себя.",
+          "Против мага - **Mind Rot**: его заклинания станут дороже.",
+          "Убегает или прячется на расстоянии - **Vengeful Spirit** или **Strangle**.",
+          "Вокруг спутники и толпа - **Wither**.",
+          "После охоты - **Animate Dead** на трупы монстров: два слуги идут с вами."
+        ]
+      }
+    ]
+  },
+
   /* ---------- ГЛАВНАЯ: справочник (ссылки на страницы) ---------- */
   guide: {
     title: "Справочник",
     lead: "Всё о сервере - на отдельных страницах.",
     items: [
       { icon: "🗡️", title: "Классы", text: "Воин, Лучник, Маг, Карманник, Убийца, Отравитель: сильные и слабые стороны.", href: "classes.html" },
+      { icon: "📖", title: "Магия классов", text: "Рыцарство Воина и Некромантия Мага: все заклинания и правила.", href: "magic.html" },
       { icon: "🌉", title: "События", text: "Битва за мост, Осада Британии, подземелье, Разлом, караваны, праздники.", href: "events.html" },
       { icon: "🏠", title: "Дома", text: "Поселение «Перемирье»: участки, свой дом или готовый, мебель, сад и живые растения.", href: "houses.html" },
       { icon: "⌨️", title: "Команды", text: "Все команды игрока - для макросов и кнопок.", href: "commands.html" },
@@ -258,6 +339,7 @@ window.content = {
         icon: "⚔️", name: "Воин", role: "Ближний бой", factions: ["order", "chaos"],
         stats: { Str: 150, Dex: 100, Int: 50 },
         skills: ["Swords 150", "Healing 150", "Parry 150", "Tactics 150", "Chivalry 100"],
+        more: { text: "Рыцарство: все заклинания", href: "magic.html#chivalry" },
         pros: ["Самый живучий", "Лучшее лечение бинтами"],
         cons: ["Нет сопротивления магии", "Должен догнать цель"]
       },
@@ -272,6 +354,7 @@ window.content = {
         icon: "🔮", name: "Маг", role: "«Стеклянная пушка»", factions: ["order", "chaos"],
         stats: { Str: 70, Dex: 80, Int: 150 },
         skills: ["Magery 150", "Necromancy 100", "Spirit Speak 100", "Resisting Spells 150"],
+        more: { text: "Некромантия: все заклинания", href: "magic.html#necromancy" },
         pros: ["Самый большой урон", "Проклятия и превращения некроманта"],
         cons: ["Не носит броню", "Без реагентов беспомощен"]
       },

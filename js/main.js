@@ -183,9 +183,32 @@
           '<ul class="proscons">' +
             list(it.pros, function (p) { return '<li class="pro">' + fmt(p) + '</li>'; }) +
             list(it.cons, function (p) { return '<li class="con">' + fmt(p) + '</li>'; }) +
-          '</ul></article>';
+          '</ul>' + (it.more ? '<p class="class__more"><a href="' + esc(it.more.href) + '">' + esc(it.more.text) + ' →</a></p>' : '') + '</article>';
       }) + '</div>' +
       '<p class="note reveal">' + fmt(k.note) + '</p>');
+    return html;
+  };
+
+  S.magic = function () {
+    // Магия классов: на каждую школу - правила сервера, таблица заклинаний, советы
+    var mg = c.magic, L = mg.labels, html = '';
+    mg.schools.forEach(function (sc, i) {
+      var reag = sc.spells.some(function (x) { return x.reagents; });
+      html += section(sc.id, i % 2 ? 'section--alt' : '', head({ title: sc.icon + ' ' + sc.title, lead: sc.lead }, sc.id) +
+        '<div class="slab reveal magic__rules"><h3>' + esc(L.rules) + '</h3><ul class="bullets">' +
+          list(sc.rules, function (t) { return '<li>' + fmt(t) + '</li>'; }) + '</ul></div>' +
+        '<div class="magic__wrap reveal"><table class="spells">' +
+          '<thead><tr><th>' + esc(L.spell) + '</th><th class="num">' + esc(L.mana) + '</th><th class="num">' + esc(L.skill) + '</th>' +
+            (reag ? '<th>' + esc(L.reagents) + '</th>' : '') + '<th>' + esc(L.effect) + '</th></tr></thead><tbody>' +
+          list(sc.spells, function (x) {
+            return '<tr><td data-l="' + esc(L.spell) + '"><b>' + esc(x.name) + '</b><span class="spells__words">' + esc(x.words) + '</span></td>' +
+              '<td class="num" data-l="' + esc(L.mana) + '">' + esc(x.mana) + '</td><td class="num" data-l="' + esc(L.skill) + '">' + esc(x.skill) + '</td>' +
+              (reag ? '<td data-l="' + esc(L.reagents) + '">' + esc(x.reagents || '') + '</td>' : '') +
+              '<td data-l="' + esc(L.effect) + '">' + fmt(x.text) + '</td></tr>';
+          }) + '</tbody></table></div>' +
+        '<div class="slab reveal magic__tips"><h3>' + esc(L.tips) + '</h3><ul class="bullets">' +
+          list(sc.tips, function (t) { return '<li>' + fmt(t) + '</li>'; }) + '</ul></div>');
+    });
     return html;
   };
 

@@ -113,6 +113,13 @@ h4 { font: 600 .72rem/1.2 var(--body); letter-spacing: .14em; text-transform: up
   color: var(--text); text-decoration: none; font-size: .88rem; padding: 8px 10px; border-radius: 3px; white-space: nowrap;
 }
 .nav a:hover { color: var(--gold-hi); background: rgba(208, 168, 92, .08); }
+/* 9 menu items (magic.html, 2026-12-19): tighter, the burger below 1241 px */
+@media (min-width: 1241px) {
+  .header__in { gap: 14px; }
+  .nav { gap: 0; }
+  .nav a { padding: 8px 6px; font-size: .84rem; }
+  .header__cta { gap: 8px; }
+}
 .nav__discord { display: none; }
 .header__cta { display: flex; align-items: center; gap: 10px; }
 /* EN | RU - always visible, also on phones (2026-12-19) */
@@ -127,7 +134,7 @@ h4 { font: 600 .72rem/1.2 var(--body); letter-spacing: .14em; text-transform: up
 .header.is-open .burger span:nth-child(2) { opacity: 0; }
 .header.is-open .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .burger { display: flex; }
   .header__cta { margin-left: auto; }
   .nav {
@@ -579,3 +586,28 @@ a.guide h3 { color: var(--gold-hi); }
 @media (max-width: 900px) { .houses__route { grid-template-columns: 1fr; } .houses__route .ph--box { max-width: 560px; margin-inline: auto; width: 100%; } .houses__intro { grid-template-columns: 1fr; } .houses__intro .ph--box { max-width: 560px; margin-inline: auto; width: 100%; } }
 @media (max-width: 600px) { .grid--2 { grid-template-columns: 1fr; } .houses { grid-template-columns: repeat(2, 1fr); gap: 12px; } .house b { font-size: 1rem; } }
 .houses__steps .step { align-items: center; }
+
+/* ---------- магия классов (magic.html) ---------- */
+.class__more { margin-top: 14px; font-size: .9rem; }
+.class__more a { color: var(--gold); }
+.magic__rules, .magic__tips { padding: 22px 24px; margin-top: 18px; }
+.magic__rules h3, .magic__tips h3 { font-size: 1.15rem; }
+.magic__wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.spells { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.spells th { text-align: left; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); padding: 12px 14px; border-bottom: 1px solid var(--line); background: rgba(0, 0, 0, .25); }
+.spells td { padding: 11px 14px; border-bottom: 1px solid rgba(255, 255, 255, .06); vertical-align: top; color: var(--muted); }
+.spells tr:last-child td { border-bottom: 0; }
+.spells td b { color: var(--text); display: block; white-space: nowrap; }
+.spells__words { display: block; font-size: .78rem; font-style: italic; color: var(--bronze); white-space: nowrap; }
+.spells .num { text-align: center; white-space: nowrap; }
+.spells td:nth-child(4):not(:last-child) { min-width: 130px; }
+@media (max-width: 720px) {
+  .magic__wrap { border: 0; overflow: visible; }
+  .spells thead { display: none; }
+  .spells, .spells tbody, .spells tr, .spells td { display: block; width: 100%; }
+  .spells tr { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; padding: 10px 14px; background: rgba(0, 0, 0, .2); }
+  .spells td { border: 0; padding: 3px 0; text-align: left; }
+  .spells td.num, .spells td:nth-child(4):not(:last-child) { display: inline-block; width: auto; min-width: 0; margin-right: 14px; font-size: .82rem; }
+  .spells td.num::before, .spells td:nth-child(4):not(:last-child)::before { content: attr(data-l) ": "; color: var(--bronze); }
+  .magic__rules, .magic__tips { padding: 16px; }
+}
