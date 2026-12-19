@@ -222,6 +222,8 @@
       subtitle: "Ultima Online, Felucca. One city, three factions, one bridge - and not a minute of peace",
       btnPlay: "Start playing",
       btnDiscord: "Join the Discord",
+      btnVote: "Vote for the server",
+      voteNote: "**A vote from this site gives NO reward.** To get Vote Coins, vote **from the game**: the command **[vote**. Vote every day - a streak of 7, 14 and 30 days gives bonus coins.",
       image: { src: "img/hero.jpg", note: "the bridge at sunset" }
     },
 

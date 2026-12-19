@@ -21,7 +21,8 @@ window.content = {
     client: "https://github.com/ossk1az/boc-site/releases/latest/download/BoC-Launcher.exe", // лаунчер: сам ставит и обновляет клиент (всегда последняя версия)
     server: "46.175.147.143:2593",
     orionGuide: "orion.html", // пошаговый гайд по клиенту Орион
-    youtube: "https://www.youtube.com/@bridgeofconflict" // YouTube-канал сервера
+    youtube: "https://www.youtube.com/@bridgeofconflict", // YouTube-канал сервера
+    vote: "https://topg.org/ultima-private-servers/server-690203" // страница сервера на TopG (238)
   },
 
   /* ---------- ШАПКА ---------- */
@@ -237,6 +238,8 @@ window.content = {
     subtitle: "Ultima Online, Felucca. Один город, три фракции, один мост — и ни минуты покоя",
     btnPlay: "Начать играть",
     btnDiscord: "Присоединиться к Discord",
+    btnVote: "Голосовать за сервер",
+    voteNote: "**Голос с сайта НЕ даёт награду.** Чтобы получить Vote Coin, голосуйте **из игры**: команда **[vote**. Голосуйте каждый день — серия 7, 14 и 30 дней даёт бонусные монеты.",
     image: { src: "img/hero.jpg", note: "скриншот моста на закате" }
   },
 

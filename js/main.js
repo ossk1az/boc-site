@@ -92,7 +92,9 @@
         '<div class="hero__btns">' +
           '<a class="btn btn--fire" href="' + HOME + '#start">' + esc(c.hero.btnPlay) + '</a>' +
           '<a class="btn btn--ghost" ' + linkAttrs(c.links.discord) + '>' + esc(c.hero.btnDiscord) + '</a>' +
+          (c.links.vote && c.hero.btnVote ? '<a class="btn btn--ghost" ' + linkAttrs(c.links.vote) + '>' + esc(c.hero.btnVote) + '</a>' : '') +
         '</div>' +
+        (c.links.vote && c.hero.voteNote ? '<p class="hero__vote">' + fmt(c.hero.voteNote) + '</p>' : '') +
         '<div class="timer" id="timer" role="timer" aria-live="off">' +
           '<p class="timer__label" id="timer-label">' + esc(b.labelNext) + '</p>' +
           '<div class="timer__digits">' +
