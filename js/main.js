@@ -592,6 +592,13 @@
         return '<li><span class="live__name">' + esc(p.name) + '</span><small>' + p.wins + ' / ' + p.losses + '</small><b>' + p.elo + '</b></li>';
       }) + '</ol><p class="live__note">Эло · ' + esc(L.duels.record) + '</p>' : '<p class="live__note">' + esc(L.duels.empty) + '</p>';
       cards += card('🤺', L.duels.title, di);
+      // достижения (пакет 226)
+      if (d.achievements && L.achievements) {
+        var ac = d.achievements, ai = ac.top.length ? '<ol class="live__top">' + list(ac.top, function (p) {
+          return '<li><span class="live__name">' + esc(p.name) + '</span>' + (p.faction ? tag(p.faction, fn[p.faction] || '') : '') + '<small>' + p.gold + ' 🥇</small><b>' + p.points + '</b></li>';
+        }) + '</ol><p class="live__note">' + esc(L.achievements.note) + '</p>' : '<p class="live__note">' + esc(L.achievements.empty) + '</p>';
+        cards += card('🏅', L.achievements.title, ai);
+      }
       // мир
       var w = d.world, wi = '<p class="live__row">' + esc(L.world.holiday) + ': ' + (w.holiday ? '<b>' + esc(w.holiday) + '</b>' : esc(L.world.noHoliday)) + '</p>';
       wi += '<p class="live__row">' + esc(L.world.rift) + ': ' + esc((L.rift[w.rift.state] || w.rift.state).replace('{kind}', w.rift.kind || '')) + '</p>';
