@@ -8,10 +8,12 @@
    • Картинки кладите в папку img/ с теми же именами, что указаны ниже:
      заглушка исчезнет сама, как только файл появится.
    • title, description и Open Graph (для поисковиков и соцсетей)
-     лежат в <head> файла index.html.
+     лежат в <head> файла ru.html (русская главная). Английская главная - index.html + js/content.en.js.
    ===================================================================== */
 
 window.content = {
+
+  lang: "ru", // язык этих текстов; английская главная (index.html) кладёт поверх js/content.en.js
 
   /* ---------- ССЫЛКИ И АДРЕСА ---------- */
   links: {
@@ -26,7 +28,7 @@ window.content = {
   header: {
     logo: "BRIDGE OF CONFLICT",
     menu: [
-      { text: "Как начать", href: "index.html#start", page: "" },
+      { text: "Как начать", href: "ru.html#start", page: "" },
       { text: "Классы", href: "classes.html", page: "classes" },
       { text: "События", href: "events.html", page: "events" },
       { text: "Дома", href: "houses.html", page: "houses" },
@@ -781,6 +783,10 @@ window.content = {
     placeholder: "Место для картинки",
     menuOpen: "Открыть меню",
     todoLink: "Ссылка ещё не заполнена (см. js/content.js)",
-    toTop: "Наверх"
+    toTop: "Наверх",
+    menu: "Основное меню",
+    language: "Язык сайта",
+    privacy: "Конфиденциальность",
+    terms: "Условия"
   }
 };

@@ -1,4 +1,4 @@
-// Pre-renders every page of the site (index.html + the pages of tools/pages.py) for search engines (Yandex reads little JavaScript): opens index.html in Chromium, takes the
+// Pre-renders every page of the site (index.html = English home, ru.html = Russian home + the pages of tools/pages.py) for search engines (Yandex reads little JavaScript): opens index.html in Chromium, takes the
 // header/main/footer that js/main.js builds and writes them into index.html between the PRERENDER markers.
 // main.js replaces them on load, so visitors see the same live page. Run after every change of js/content.js:
 //   node tools/prerender.js        (needs Playwright + Chromium; the cloud session has them)

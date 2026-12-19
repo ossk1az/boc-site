@@ -115,6 +115,12 @@ h4 { font: 600 .72rem/1.2 var(--body); letter-spacing: .14em; text-transform: up
 .nav a:hover { color: var(--gold-hi); background: rgba(208, 168, 92, .08); }
 .nav__discord { display: none; }
 .header__cta { display: flex; align-items: center; gap: 10px; }
+/* EN | RU - always visible, also on phones (2026-12-19) */
+.lang { display: flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+.lang a { padding: 6px 9px; font: 600 .8rem/1 Inter, sans-serif; letter-spacing: .06em; color: var(--muted, #a89a8a); text-decoration: none; }
+.lang a + a { border-left: 1px solid var(--line); }
+.lang a:hover { color: var(--gold); }
+.lang a[aria-current] { background: var(--gold); color: #0f0c0a; }
 .burger { display: none; width: 42px; height: 42px; background: none; border: 1px solid var(--line); border-radius: 3px; cursor: pointer; padding: 11px 10px; flex-direction: column; justify-content: space-between; }
 .burger span { display: block; height: 2px; background: var(--gold); transition: transform .25s, opacity .2s; }
 .header.is-open .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -135,6 +141,8 @@ h4 { font: 600 .72rem/1.2 var(--body); letter-spacing: .14em; text-transform: up
 }
 @media (max-width: 560px) {
   .header__discord { display: none; }
+  .header__cta > .btn--fire { display: none; } /* 2026-12-19: room for EN | RU - "Play" is in the hero and the menu */
+  .lang a { padding: 6px 8px; }
   .logo { font-size: .86rem; letter-spacing: .1em; }
   .header__in { gap: 10px; }
 }

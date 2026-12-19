@@ -1,6 +1,7 @@
-"""Makes the sub-pages of the site (classes.html, events.html, ...) from index.html: the same head (styles, counter,
+"""Makes the sub-pages of the site (classes.html, events.html, ...) from ru.html (the Russian home; index.html is the
+English home since 2026-12-19): the same head (styles, counter,
 fonts), own title/description/canonical, body data-page=<page>. js/main.js draws each page from content.pages.
-Run after a change of the head of index.html or of the PAGES list, then `node tools/prerender.js`:
+Run after a change of the head of ru.html or of the PAGES list, then `node tools/prerender.js`:
   python3 tools/pages.py
 """
 import os
@@ -27,7 +28,8 @@ PAGES = {
 
 
 def main():
-    src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    src = open(os.path.join(ROOT, "ru.html"), encoding="utf-8").read()
+    src = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*"[^>]*>', "", src)  # the language versions: the two home pages only
     for tag in ("header", "main", "footer"):  # drop the prerendered copy of the home page
         src = re.sub(r'(<%s[^>]*id="%s"[^>]*>).*?(</%s>)' % (tag, tag, tag), r"\1\2", src, flags=re.S)
     src = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', "", src, flags=re.S)  # the game card: home only

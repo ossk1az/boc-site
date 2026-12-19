@@ -46,18 +46,26 @@
   function list(arr, fn) { return arr.map(fn).join(''); }
 
   var PAGE = document.body.getAttribute('data-page') || 'home';
+  // 2026-12-19: two languages - the English home (index.html, js/content.en.js over js/content.js) and the Russian site
+  // (ru.html + the other pages). HOME = the home page of this language; the EN | RU switch remembers the choice.
+  var LANG = c.lang || 'ru', HOME = LANG === 'en' ? 'index.html' : 'ru.html';
+  function langSwitch() {
+    return '<div class="lang" role="group" aria-label="' + esc(c.ui.language || 'Language') + '">' +
+      '<a href="index.html" hreflang="en" lang="en" data-lang="en"' + (LANG === 'en' ? ' aria-current="true"' : '') + '>EN</a>' +
+      '<a href="ru.html" hreflang="ru" lang="ru" data-lang="ru"' + (LANG === 'ru' ? ' aria-current="true"' : '') + '>RU</a></div>';
+  }
 
   /* ---------- шапка ---------- */
   var h = c.header;
   document.getElementById('header').innerHTML =
     '<div class="wrap header__in">' +
-      '<a class="logo" href="index.html">' + esc(h.logo) + '</a>' +
-      '<nav class="nav" id="nav" aria-label="Основное меню">' +
+      '<a class="logo" href="' + HOME + '">' + esc(h.logo) + '</a>' +
+      '<nav class="nav" id="nav" aria-label="' + esc(c.ui.menu || 'Основное меню') + '">' +
         list(h.menu, function (m) { return '<a href="' + esc(m.href) + '"' + (m.page === PAGE ? ' aria-current="page"' : '') + '>' + esc(m.text) + '</a>'; }) +
         '<a class="nav__discord" ' + linkAttrs(c.links.discord) + '>' + esc(h.discord) + '</a>' +
       '</nav>' +
-      '<div class="header__cta">' +
-        '<a class="btn btn--fire btn--sm" href="index.html#start">' + esc(h.play) + '</a>' +
+      '<div class="header__cta">' + langSwitch() +
+        '<a class="btn btn--fire btn--sm" href="' + HOME + '#start">' + esc(h.play) + '</a>' +
         '<a class="btn btn--ghost btn--sm header__discord" ' + linkAttrs(c.links.discord) + '>' + esc(h.discord) + '</a>' +
         '<button class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="' + esc(c.ui.menuOpen) + '"><span></span><span></span><span></span></button>' +
       '</div>' +
@@ -76,7 +84,7 @@
         '<h1>' + esc(c.hero.title) + '</h1>' + ORNAMENT +
         '<p class="hero__sub">' + fmt(c.hero.subtitle) + '</p>' +
         '<div class="hero__btns">' +
-          '<a class="btn btn--fire" href="index.html#start">' + esc(c.hero.btnPlay) + '</a>' +
+          '<a class="btn btn--fire" href="' + HOME + '#start">' + esc(c.hero.btnPlay) + '</a>' +
           '<a class="btn btn--ghost" ' + linkAttrs(c.links.discord) + '>' + esc(c.hero.btnDiscord) + '</a>' +
         '</div>' +
         '<div class="timer" id="timer" role="timer" aria-live="off">' +
@@ -437,7 +445,7 @@
   // Подвал
   var ft = c.footer;
   document.getElementById('footer').innerHTML = '<div class="wrap">' +
-    '<a class="logo" href="index.html">' + esc(h.logo) + '</a>' + ORNAMENT +
+    '<a class="logo" href="' + HOME + '">' + esc(h.logo) + '</a>' + ORNAMENT +
     // YouTube-канал сервера: значок YouTube + ссылка (нужно для проверки YouTube API у Google)
     '<p class="footer__yt"><a class="yt-link" ' + linkAttrs(c.links.youtube) + '>' +
       '<svg class="yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/>' +
@@ -446,8 +454,8 @@
     '<p class="footer__links">' +
       '<a ' + linkAttrs(c.links.discord) + '>' + esc(ft.discord) + '</a>' +
       '<a ' + linkAttrs(c.links.client) + '>' + esc(ft.client) + '</a>' +
-      '<a href="privacy.html">Конфиденциальность</a>' +
-      '<a href="terms.html">Условия</a>' +
+      '<a href="privacy.html">' + esc(c.ui.privacy || 'Конфиденциальность') + '</a>' +
+      '<a href="terms.html">' + esc(c.ui.terms || 'Условия') + '</a>' +
       '<a href="#top">' + esc(c.ui.toTop) + ' ↑</a></p>' +
     '<p>' + esc(ft.time) + '. ' + esc(ft.timeNow) + ' <b id="server-time">--:--</b></p>' +
     '<p class="footer__legal">' + fmt(ft.legal) + '</p></div>';
@@ -464,6 +472,11 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-todo]');
     if (a) e.preventDefault();
+  });
+
+  /* ---------- язык: EN | RU запоминается (index.html сам уводит на ru.html, если выбран русский) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.lang a[data-lang]'), function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('boc-lang', a.getAttribute('data-lang')); } catch (e) {} });
   });
 
   /* ---------- мобильное меню ---------- */
@@ -511,7 +524,7 @@
       it.push('<span class="pulse__on"><i></i>' + esc(P.online) + ': <b>' + d.server.players + '</b> <small>(' + esc(P.peak) + ' ' + d.server.peakAll + ')</small></span>');
       if (d.siege && d.siege.running) it.push('<span class="pulse__hot">🛡️ ' + esc(P.siegeLive) + '</span>');
       else if (d.bridge && d.bridge.active) it.push('<span class="pulse__hot">🌉 ' + esc(P.bridgeLive) + '</span>');
-      else if (d.bridge && d.bridge.keepers) it.push('<span>🌉 ' + esc(P.keepers) + ': <span class="tag tag--' + esc(FID[d.bridge.keepers] || d.bridge.keepers) + '">' + esc(d.bridge.keepersName) + '</span></span>');
+      else if (d.bridge && d.bridge.keepers) it.push('<span>🌉 ' + esc(P.keepers) + ': <span class="tag tag--' + esc(FID[d.bridge.keepers] || d.bridge.keepers) + '">' + esc((P.factionNames && P.factionNames[d.bridge.keepers]) || d.bridge.keepersName) + '</span></span>');
       if (d.dungeon && d.dungeon.enabled && d.dungeon.state && d.dungeon.state !== 'idle') it.push('<span class="pulse__hot">🏰 ' + esc(P.dungeon) + ' ' + esc(P.dungeonOpen) + '</span>');
       it.push('<a href="stats.html">' + esc(P.more) + ' →</a>');
       box.innerHTML = it.join('');
@@ -529,10 +542,10 @@
       var d = new Date(iso);
       if (isNaN(d)) return '';
       try {
-        return d.toLocaleString('ru-RU', withDate
+        return d.toLocaleString(LANG === 'en' ? 'en-GB' : 'ru-RU', withDate
           ? { timeZone: c.battle.timeZone, day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }
           : { timeZone: c.battle.timeZone, hour: '2-digit', minute: '2-digit' });
-      } catch (e) { return d.toLocaleString('ru-RU'); }
+      } catch (e) { return d.toLocaleString(LANG === 'en' ? 'en-GB' : 'ru-RU'); }
     }
     function tag(id, name) { return '<span class="tag tag--' + esc(FID[id] || id) + '">' + esc(name) + '</span>'; }
     function bar(pct, id) { return '<i class="live__bar"><u class="bg-' + esc(FID[id] || id) + '" style="width:' + Math.max(0, Math.min(100, pct)) + '%"></u></i>'; }
