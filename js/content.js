@@ -255,7 +255,7 @@ window.content = {
       {
         icon: "⚔️", name: "Воин", role: "Ближний бой", factions: ["order", "chaos"],
         stats: { Str: 150, Dex: 100, Int: 50 },
-        skills: ["Swords 150", "Healing 150", "Parry 130", "Bushido 100"],
+        skills: ["Swords 150", "Healing 150", "Parry 130", "Chivalry 100"],
         pros: ["Самый живучий", "Лучшее лечение бинтами"],
         cons: ["Нет сопротивления магии", "Должен догнать цель"]
       },
