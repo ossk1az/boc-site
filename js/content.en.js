@@ -38,7 +38,7 @@
 
     pages: {
       classes: { title: "Classes", lead: "Six classes, a ready set from the first minute." },
-      magic: { title: "Class magic", lead: "Chivalry of the Warrior, Necromancy of the Mage and Ninjitsu of the Outcasts: every spell, move and the shard rules." },
+      magic: { title: "Class magic", lead: "Chivalry of the Warrior, Necromancy of the Mage, Bushido of the Archer and Ninjitsu of the Outcasts: every spell, move and the shard rules." },
       events: { title: "Events", lead: "The Battle for the Bridge, the siege, the dungeon, the Rift, caravans and holidays." },
       houses: { title: "Houses", lead: "The Truce settlement: plots, your own house from a foundation or a ready one with prices, furniture, a garden and living plants." },
       commands: { title: "Player commands", lead: "Every command of the server - easy to put on hotkeys with a Say macro." },
@@ -62,7 +62,7 @@
     /* ---------- CLASS MAGIC (magic.en.html) ---------- */
     magic: {
       title: "Class magic",
-      lead: "Chivalry of the Warrior, Necromancy of the Mage and Ninjitsu of the Outcasts: every spell and move, its cost and the shard rules.",
+      lead: "Chivalry of the Warrior, Necromancy of the Mage, Bushido of the Archer and Ninjitsu of the Outcasts: every spell and move, its cost and the shard rules.",
       labels: { rules: "Shard rules", spell: "Spell / move", words: "Words of power", mana: "Mana", skill: "Skill", reagents: "Reagents", effect: "What it does", tips: "How to play" },
       schools: [
         {
@@ -134,6 +134,30 @@
           ]
         },
         {
+          id: "bushido", icon: "🏹", title: "Bushido",
+          lead: "The moves of the **Archer**: Bushido 100. Every Archer gets the Book of Bushido (it cannot be given away); a lost one comes back at login, and duels and the battle royale give it too.",
+          rules: [
+            "**The moves** (Honorable Execution, Lightning Strike, Momentum Strike) are turned on in the book and fire with your next shot; the mana is spent when it hits.",
+            "**Confidence** is a spell: it heals until something hits you.",
+            "**A bow cannot parry**, so Evasion and Counter Attack do nothing for an Archer - they work only with a melee weapon or a shield.",
+            "Double Shot and Armor Pierce are moves of the bow (Archery 90), not Bushido."
+          ],
+          spells: [
+            { name: "Honorable Execution", words: "move", mana: 0, skill: 25, text: "A shot 20% stronger. Kill with it - +40 health and 13% faster shots for 20 seconds. No kill - your resists are 40 lower for 7 seconds." },
+            { name: "Confidence", words: "confidence", mana: 10, skill: 25, text: "About 30-40 health over 5 seconds. The first damage you take stops the heal." },
+            { name: "Counter Attack", words: "move", mana: 5, skill: 40, text: "A strike back after a parry. Does not work with a bow." },
+            { name: "Lightning Strike", words: "move", mana: 5, skill: 50, text: "A more accurate shot (within the Archer's hit chance cap) that sometimes ignores armor." },
+            { name: "Evasion", words: "evasion", mana: 10, skill: 60, text: "A few seconds of more parries. Does not work with a bow." },
+            { name: "Momentum Strike", words: "move", mana: 10, skill: 70, text: "If one more enemy within bow range attacks you, he takes a full arrow too." }
+          ],
+          tips: [
+            "A duel - **Lightning Strike** on every shot while the mana lasts.",
+            "Two on you - **Momentum Strike**: every shot hits both.",
+            "The enemy is nearly dead - **Honorable Execution**: a kill gives health and speed, a miss leaves you open to magic.",
+            "Got away and nobody hits you - **Confidence**, then a bandage."
+          ]
+        },
+        {
           id: "ninjitsu", icon: "🥷", title: "Ninjitsu",
           lead: "The magic of the **Outcasts**: the Assassin has Ninjitsu 150, the Pickpocket and the Poisoner 100. Every Outcast gets the Book of Ninjitsu; a lost one comes back at login.",
           rules: [
@@ -170,7 +194,7 @@
       lead: "Everything about the server - on separate pages.",
       items: [
         { icon: "🗡️", title: "Classes", text: "Warrior, Archer, Mage, Pickpocket, Assassin, Poisoner: strengths and weaknesses.", href: "classes.en.html" },
-        { icon: "📖", title: "Class magic", text: "Chivalry of the Warrior, Necromancy of the Mage, Ninjitsu of the Outcasts: spells and rules.", href: "magic.en.html" },
+        { icon: "📖", title: "Class magic", text: "Chivalry of the Warrior, Necromancy of the Mage, Bushido of the Archer, Ninjitsu of the Outcasts: spells and rules.", href: "magic.en.html" },
         { icon: "🌉", title: "Events", text: "The Battle for the Bridge, the Siege of Britain, the dungeon, the Rift, caravans, holidays.", href: "events.en.html" },
         { icon: "🏠", title: "Houses", text: "The Truce settlement: plots, your own house or a ready one, furniture, a garden and living plants.", href: "houses.en.html" },
         { icon: "⌨️", title: "Commands", text: "Every player command - for macros and hotkeys.", href: "commands.en.html" },
@@ -354,7 +378,8 @@
           stats: { Str: 100, Dex: 130, Int: 70 },
           skills: ["Archery 150", "Detect Hidden 150", "Bushido 100", "Tracking 55"],
           pros: ["Damage from afar", "Knocks the Outcasts out of hiding"],
-          cons: ["Light armour", "Arrows run out"]
+          cons: ["Light armour", "Arrows run out"],
+          more: { text: "Bushido: every move", href: "magic.en.html#bushido" }
         },
         {
           icon: "🔮", name: "Mage", role: "A glass cannon", factions: ["order", "chaos"],
