@@ -48,11 +48,17 @@
   var PAGE = document.body.getAttribute('data-page') || 'home';
   // 2026-12-19: two languages - the English home (index.html, js/content.en.js over js/content.js) and the Russian site
   // (ru.html + the other pages). HOME = the home page of this language; the EN | RU switch remembers the choice.
+  // Since 2026-12-19 every page has an English twin: <page>.en.html (js/content.en.js over js/content.js), made by tools/pages.py.
   var LANG = c.lang || 'ru', HOME = LANG === 'en' ? 'index.html' : 'ru.html';
+  function pageUrl(p, lang) { // the page p in the language lang (default: this one)
+    lang = lang || LANG;
+    if (p === 'home') return lang === 'en' ? 'index.html' : 'ru.html';
+    return p + (lang === 'en' ? '.en.html' : '.html');
+  }
   function langSwitch() {
     return '<div class="lang" role="group" aria-label="' + esc(c.ui.language || 'Language') + '">' +
-      '<a href="index.html" hreflang="en" lang="en" data-lang="en"' + (LANG === 'en' ? ' aria-current="true"' : '') + '>EN</a>' +
-      '<a href="ru.html" hreflang="ru" lang="ru" data-lang="ru"' + (LANG === 'ru' ? ' aria-current="true"' : '') + '>RU</a></div>';
+      '<a href="' + pageUrl(PAGE, 'en') + '" hreflang="en" lang="en" data-lang="en"' + (LANG === 'en' ? ' aria-current="true"' : '') + '>EN</a>' +
+      '<a href="' + pageUrl(PAGE, 'ru') + '" hreflang="ru" lang="ru" data-lang="ru"' + (LANG === 'ru' ? ' aria-current="true"' : '') + '>RU</a></div>';
   }
 
   /* ---------- шапка ---------- */
@@ -290,7 +296,7 @@
       '<div class="grid grid--3">' + list(ho.plots, function (p) {
         return '<article class="slab tile plot reveal"><h3>' + esc(p.name) + ' <small>' + esc(p.size) + '</small></h3>' +
           '<p class="plot__count">' + esc(p.count) + '</p><p>' + esc(p.foundation) + '</p>' +
-          '<p class="plot__price">' + esc(p.price) + ' <small>золотых</small></p><p class="plot__ready">' + esc(p.ready) + '</p></article>';
+          '<p class="plot__price">' + esc(p.price) + ' <small>' + esc(c.ui.gold) + '</small></p><p class="plot__ready">' + esc(p.ready) + '</p></article>';
       }) + '</div>' +
       '<p class="note reveal">' + fmt(ho.plotsNote) + '</p>' +
       '<h3 class="dungeon__sub reveal">' + esc(ho.customTitle) + '</h3>' +
@@ -300,7 +306,7 @@
         return '<h3 class="dungeon__sub reveal">' + esc(g.title) + '</h3>' +
           '<div class="houses">' + list(g.houses, function (h) {
             return '<figure class="slab house reveal"><img src="img/houses/' + esc(h.img) + '.webp" alt="' + esc(h.name) + '" loading="lazy" decoding="async">' +
-              '<figcaption><b>' + esc(h.name) + '</b><span class="house__meta">' + esc(h.size) + ' · ' + esc(h.price) + ' золотых</span></figcaption></figure>';
+              '<figcaption><b>' + esc(h.name) + '</b><span class="house__meta">' + esc(h.size) + ' · ' + esc(h.price) + ' ' + esc(c.ui.gold) + '</span></figcaption></figure>';
           }) + '</div>';
       }));
     html += section('houses-buy', '', head({ title: ho.stepsTitle }, 'houses-buy') +
@@ -313,7 +319,7 @@
         '<div class="grid grid--2 houses__pics">' + list(ho.furnishImages, function (im) { return ph(im, 'ph--box reveal'); }) + '</div>' +
         '<div class="grid grid--3">' + list(ho.shops, function (it) {
           return '<article class="slab tile reveal"><div class="medal" aria-hidden="true">' + it.icon + '</div>' +
-            '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p><p class="plot__price">' + esc(it.price) + ' <small>золотых</small></p></article>';
+            '<h3>' + esc(it.title) + '</h3><p>' + fmt(it.text) + '</p><p class="plot__price">' + esc(it.price) + ' <small>' + esc(c.ui.gold) + '</small></p></article>';
         }) + '</div>' +
         '<h3 class="dungeon__sub reveal">' + esc(ho.placeTitle) + '</h3>' +
         '<ol class="steps houses__steps">' + list(ho.place, function (st, i) {
@@ -401,7 +407,7 @@
           '<dl>' + list(s.commands, function (x) {
             return '<div><dt><code>' + esc(x.cmd) + '</code></dt><dd>' + fmt(x.text) + '</dd></div>';
           }) + '</dl>' +
-          '<p class="commands__all"><a href="commands.html">' + esc(s.commandsAll) + '</a></p>' +
+          '<p class="commands__all"><a href="' + pageUrl('commands') + '">' + esc(s.commandsAll) + '</a></p>' +
           '<h4>' + esc(s.chatTitle) + '</h4><p>' + fmt(s.chatTip) + '</p></aside>' +
       '</div>');
     return html;
@@ -477,8 +483,8 @@
     '<p class="footer__links">' +
       '<a ' + linkAttrs(c.links.discord) + '>' + esc(ft.discord) + '</a>' +
       '<a ' + linkAttrs(c.links.client) + '>' + esc(ft.client) + '</a>' +
-      '<a href="privacy.html">' + esc(c.ui.privacy || 'Конфиденциальность') + '</a>' +
-      '<a href="terms.html">' + esc(c.ui.terms || 'Условия') + '</a>' +
+      '<a href="' + pageUrl('privacy') + '">' + esc(c.ui.privacy || 'Конфиденциальность') + '</a>' +
+      '<a href="' + pageUrl('terms') + '">' + esc(c.ui.terms || 'Условия') + '</a>' +
       '<a href="#top">' + esc(c.ui.toTop) + ' ↑</a></p>' +
     '<p>' + esc(ft.time) + '. ' + esc(ft.timeNow) + ' <b id="server-time">--:--</b></p>' +
     '<p class="footer__legal">' + fmt(ft.legal) + '</p></div>';
@@ -549,7 +555,7 @@
       else if (d.bridge && d.bridge.active) it.push('<span class="pulse__hot">🌉 ' + esc(P.bridgeLive) + '</span>');
       else if (d.bridge && d.bridge.keepers) it.push('<span>🌉 ' + esc(P.keepers) + ': <span class="tag tag--' + esc(FID[d.bridge.keepers] || d.bridge.keepers) + '">' + esc((P.factionNames && P.factionNames[d.bridge.keepers]) || d.bridge.keepersName) + '</span></span>');
       if (d.dungeon && d.dungeon.enabled && d.dungeon.state && d.dungeon.state !== 'idle') it.push('<span class="pulse__hot">🏰 ' + esc(P.dungeon) + ' ' + esc(P.dungeonOpen) + '</span>');
-      it.push('<a href="stats.html">' + esc(P.more) + ' →</a>');
+      it.push('<a href="' + pageUrl('stats') + '">' + esc(P.more) + ' →</a>');
       box.innerHTML = it.join('');
       document.getElementById('pulse').hidden = false;
     };
@@ -589,15 +595,17 @@
         '<div class="slab live__tile"><b>' + s.peakAll + '</b><span>' + esc(L.tiles.peakAll) + (s.peakAllDate ? ' · ' + esc(s.peakAllDate.split('-').reverse().join('.')) : '') + '</span></div>' +
         '<div class="slab live__tile"><b>' + s.characters + '</b><span>' + esc(L.characters) + ' · ' + s.accounts + ' ' + esc(L.accounts) + '</span></div>' +
       '</div>';
-      var up = s.uptimeMinutes, upText = (up >= 1440 ? Math.floor(up / 1440) + ' д ' : '') + (Math.floor(up / 60) % 24) + ' ч ' + (up % 60) + ' мин';
+      var up = s.uptimeMinutes, U = L.units || { d: 'д', h: 'ч', min: 'мин' },
+        upText = (up >= 1440 ? Math.floor(up / 1440) + ' ' + U.d + ' ' : '') + (Math.floor(up / 60) % 24) + ' ' + U.h + ' ' + (up % 60) + ' ' + U.min;
       h += '<p class="live__uptime">' + esc(L.uptime) + ' ' + esc(upText) + '</p>';
 
       var fn = names(d.factions.list), cards = '';
+      if (L.factionNames) for (var fk in L.factionNames) fn[fk] = L.factionNames[fk]; // the English pages: the names from the server are Russian
       // мост
       var br = d.bridge, bi = '';
       bi += br.active ? '<p class="live__big live__hot">' + esc(L.bridge.live) + '</p><p class="live__score">' + tag('order', fn.order) + ' <b>' + br.orderScore + '</b> : <b>' + br.chaosScore + '</b> ' + tag('chaos', fn.chaos) + '</p>'
         : '<p>' + esc(L.bridge.next) + ' <b>' + esc(br.time) + '</b></p>';
-      bi += '<p class="live__row">' + esc(L.bridge.keepers) + ': ' + (br.keepers ? tag(br.keepers, br.keepersName) + ' ' + esc(L.bridge.until) + ' ' + esc(when(br.keepersUntil, true)) : esc(L.bridge.none)) + '</p>';
+      bi += '<p class="live__row">' + esc(L.bridge.keepers) + ': ' + (br.keepers ? tag(br.keepers, (L.factionNames && fn[br.keepers]) || br.keepersName) + ' ' + esc(L.bridge.until) + ' ' + esc(when(br.keepersUntil, true)) : esc(L.bridge.none)) + '</p>';
       cards += card('🌉', L.bridge.title, bi);
       // фракции
       var tot = d.factions.total || 0, fi = '';
@@ -626,7 +634,7 @@
       // дуэли
       var du = d.duels, di = du.top.length ? '<ol class="live__top">' + list(du.top, function (p) {
         return '<li><span class="live__name">' + esc(p.name) + '</span><small>' + p.wins + ' / ' + p.losses + '</small><b>' + p.elo + '</b></li>';
-      }) + '</ol><p class="live__note">Эло · ' + esc(L.duels.record) + '</p>' : '<p class="live__note">' + esc(L.duels.empty) + '</p>';
+      }) + '</ol><p class="live__note">' + esc(L.elo || 'Эло') + ' · ' + esc(L.duels.record) + '</p>' : '<p class="live__note">' + esc(L.duels.empty) + '</p>';
       cards += card('🤺', L.duels.title, di);
       // достижения (пакет 226)
       if (d.achievements && L.achievements) {
@@ -723,7 +731,7 @@
       out += card('🛡️', F.sieges.title, gi);
       // дуэлянты
       var di = m.duels.length ? '<ul class="live__points">' + list(m.duels, function (x) {
-        return '<li><span>' + day(x.month) + ' · <b>' + esc(x.name) + '</b></span><small>Эло ' + x.elo + '</small></li>';
+        return '<li><span>' + day(x.month) + ' · <b>' + esc(x.name) + '</b></span><small>' + esc(c.live.elo || 'Эло') + ' ' + x.elo + '</small></li>';
       }) + '</ul>' : '<p class="live__note">' + esc(F.duels.empty) + '</p>';
       out += card('🤺', F.duels.title, di);
       fb.innerHTML = '<div class="grid grid--3 live__cards">' + out + '</div>' + (m.since ? '<p class="live__note fame__since">' + esc(F.since) + ' ' + day(m.since) + '.' + m.since.slice(0, 4) + '</p>' : '');

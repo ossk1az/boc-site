@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Orion client - how to set it up | Bridge of Conflict</title>
+  <meta name="description" content="Step by step setup of OrionUO (Orion Launcher) for the Bridge of Conflict server: the game files, the client version 7.0.102.3, No Crypt, the server address.">
+  <link rel="canonical" href="https://ossk1az.github.io/boc-site/orion.en.html">
+  <link rel="alternate" hreflang="en" href="https://ossk1az.github.io/boc-site/orion.en.html">
+  <link rel="alternate" hreflang="ru" href="https://ossk1az.github.io/boc-site/orion.html">
+  <meta name="theme-color" content="#0f0c0a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=202612192200">
+  <style>
+    .guide { padding: 40px 0 80px; }
+    .guide__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .guide h1 { font: 700 clamp(1.9rem, 5vw, 2.8rem)/1.15 var(--head); color: var(--gold-hi); margin: 32px 0 10px; }
+    .guide__lead { color: var(--muted); max-width: 760px; }
+    .guide__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 26px 0 34px; }
+    .guide__facts div { padding: 14px 16px; }
+    .guide__facts b { display: block; color: var(--muted); font: 500 .8rem/1.4 var(--body); text-transform: uppercase; letter-spacing: .06em; }
+    .guide__facts span { color: var(--gold-hi); font-weight: 600; overflow-wrap: anywhere; }
+    .gstep { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 22px; margin-bottom: 18px; }
+    .gstep__head { display: flex; gap: 16px; align-items: flex-start; }
+    .gstep h2 { font: 700 1.45rem/1.25 var(--head); color: var(--text); margin-bottom: 6px; }
+    .gstep p, .gstep li { color: var(--muted); }
+    .gstep ul { padding-left: 20px; margin-top: 6px; }
+    .gstep p + p { margin-top: 8px; }
+    .gstep img { border: 1px solid var(--line); border-radius: 6px; width: 100%; max-width: 845px; height: auto; }
+    .gstep figure { display: grid; gap: 6px; }
+    .gstep figcaption { color: var(--muted); font-size: .85rem; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .warn { border-left: 3px solid var(--fire); padding: 10px 14px; background: rgba(226, 112, 42, .08); color: var(--text); border-radius: 4px; }
+    @media (max-width: 420px) { .gstep { padding: 16px; } }
+    .gstep img { cursor: zoom-in; }
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8, 6, 5, .92); cursor: zoom-out; }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+    .gstep figcaption::after { content: " · click to enlarge"; opacity: .7; }
+  </style>
+  <!-- GoatCounter: счётчик посещений без cookie (https://bridgeofconflict.goatcounter.com) -->
+  <script data-goatcounter="https://bridgeofconflict.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="guide__top">
+      <a class="logo" href="index.html">BRIDGE OF CONFLICT</a>
+      <span><a class="btn btn--ghost btn--sm" href="orion.html" hreflang="ru" lang="ru">RU</a>
+      <a class="btn btn--ghost btn--sm" href="index.html#start">Home</a></span>
+    </div>
+
+    <main class="guide">
+      <h1>Setting up the Orion client</h1>
+      <p class="guide__lead">How to play on Bridge of Conflict with OrionUO (Orion Launcher). Orion is already in our launcher and sets itself up; the manual setup below is needed only if you have your own Orion. The screenshots show the Russian interface of Orion Launcher.</p>
+
+      <div class="guide__facts">
+        <div class="slab"><b>Server address</b><span>46.175.147.143</span></div>
+        <div class="slab"><b>Port</b><span>2593</span></div>
+        <div class="slab"><b>Client version</b><span>7.0.102.3</span></div>
+        <div class="slab"><b>Encryption</b><span>No Crypt</span></div>
+      </div>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">★</span><div>
+          <h2>The quick way: Orion from our launcher</h2>
+          <p>Download and run <b><code>BoC-Launcher.exe</code></b>. It suggests a folder for the game (for example <code>C:\Games\Bridge of Conflict</code>; do not choose <code>Program Files</code>: Windows does not let the client write its settings there), downloads the client and makes a shortcut on the desktop.</p>
+          <p>In the launcher window choose <b>Orion</b> and press <b>Play</b>. The launcher downloads Orion, gives it the folder of the game files and the server address and opens Orion Launcher with a ready profile <b>Bridge of Conflict</b>. The encryption is already off.</p>
+          <p>In Orion Launcher press <b>Launch</b> and type your login and password on the login screen. No account yet - make them up: the account is created at the first login.</p>
+          <p>From then on start the game with the launcher shortcut: it downloads the updates and remembers that you chose Orion.</p>
+          <p><a class="btn btn--ghost btn--sm" href="https://github.com/ossk1az/boc-site/releases/latest/download/BoC-Launcher.exe" target="_blank" rel="noopener" data-goatcounter-click="download-launcher">Download the launcher</a></p>
+        </div></div>
+      </section>
+
+      <h2 style="font-size:1.3rem;margin:32px 0 14px">Your own Orion: the manual setup</h2>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">1</span><div>
+          <h2>Get the game files</h2>
+          <p>Download our launcher and run it: it downloads the game files into the folder you choose, for example <code>C:\Games\Bridge of Conflict</code>. Do not choose <code>Program Files</code>.</p>
+          <p>The game files lie right in this folder. This is the folder to give to Orion.</p>
+          <p><a class="btn btn--ghost btn--sm" href="https://github.com/ossk1az/boc-site/releases/latest/download/BoC-Launcher.exe" target="_blank" rel="noopener" data-goatcounter-click="download-launcher">Download the launcher</a></p>
+        </div></div>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">2</span><div>
+          <h2>Get Orion Launcher</h2>
+          <p>Download the launcher from the official page of the OrionUO project and unpack it into a separate folder, for example <code>D:\Games\Bridge of Conflict\Orion Launcher</code>. Run <code>OrionLauncher.exe</code>.</p>
+          <p class="warn">The Orion site works without https, so the browser may say "Not secure". That is fine: open the page and download the launcher. You do not need to type any login or password on that site.</p>
+          <p><a class="btn btn--ghost btn--sm" href="http://orionuo.online/Launcher.html" target="_blank" rel="noopener">Orion Launcher</a>
+             <a href="https://github.com/Hotride/OrionUO" target="_blank" rel="noopener">the project page on GitHub</a></p>
+        </div></div>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">3</span><div>
+          <h2>Set the folders and make a profile</h2>
+          <ul>
+            <li><b>The path to the UO files</b> - the folder of the game files from step 1 (<code>...\Bridge of Conflict</code>).</li>
+            <li><b>The path to Orion</b> - the launcher folder from step 2.</li>
+            <li><b>Language</b> - yours (the screenshots show Russian).</li>
+          </ul>
+          <p>Press <b>Add server (profile group)</b> and name the group, for example <code>Bridge of Conflict</code>. Then press <b>Add profile</b> and fill in the profile window:</p>
+          <ul>
+            <li><b>Name</b> - any, for example the name of your character;</li>
+            <li><b>Address,port</b> - <code>46.175.147.143,2593</code> (the address and the port in one field, with a comma);</li>
+            <li><b>Account</b> and <b>Password</b> - your login and password. No account yet - make them up: the account is created at the first login;</li>
+            <li>leave the other fields as they are.</li>
+          </ul>
+          <p>Press <b>OK</b>. You can change the profile later with <b>Edit profile</b>.</p>
+        </div></div>
+        <figure><img src="img/orion/3-profile-edit.jpg" alt="The profile window: the address 46.175.147.143,2593, the account and the password" loading="lazy"></figure>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">4</span><div>
+          <h2>Open the client version settings</h2>
+          <p>The profile is chosen - now set the client version and turn the encryption off. Press <b>Configure client version</b>.</p>
+        </div></div>
+        <figure><img src="img/orion/1-main.jpg" alt="The main window of Orion Launcher, an arrow at the client version button" loading="lazy" width="841" height="705"></figure>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">5</span><div>
+          <h2>Open the editor</h2>
+          <p>In the list of servers choose the line <b>[Open editor]</b>. Our server is not in this list, we make the setting ourselves.</p>
+        </div></div>
+        <figure><img src="img/orion/2-editor.jpg" alt="The configuration dialog, an arrow at [Open editor]" loading="lazy"></figure>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">6</span><div>
+          <h2>Version 7.0.102.3 and the extended mode</h2>
+          <p>In the field <b>Client version</b> choose <code>7.0.102.3</code> and press <b>Extended mode</b>.</p>
+        </div></div>
+        <figure><img src="img/orion/3-extended.jpg" alt="Client version 7.0.102.3, an arrow at the extended mode" loading="lazy"></figure>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">7</span><div>
+          <h2>No encryption - and Create</h2>
+          <ul>
+            <li><b>Encryption type</b> - <code>No Crypt</code>. This is the main thing: with encryption the server does not let you in.</li>
+            <li><b>Protocol version</b> - <code>7.0.100.0</code> (it fills in by itself).</li>
+            <li>Leave the map sizes and the keys as they are.</li>
+          </ul>
+          <p>Press <b>Create</b>. The launcher saves the file <code>Client.cuo</code> into the folder of the game files - press OK.</p>
+        </div></div>
+        <div class="shots">
+          <figure><img src="img/orion/4-nocrypt.jpg" alt="The extended mode: encryption type No Crypt" loading="lazy"><figcaption>Encryption type: No Crypt</figcaption></figure>
+          <figure><img src="img/orion/5-create.jpg" alt="The Create button" loading="lazy"><figcaption>Then Create</figcaption></figure>
+          <figure><img src="img/orion/6-saved.jpg" alt="The message: the configuration is saved" loading="lazy"><figcaption>The configuration is saved - OK</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">8</span><div>
+          <h2>Launch and the first login</h2>
+          <p>When everything is set, choose your profile in the list and press <b>Launch</b>. Type your login and password on the login screen: at the first login the account is created by itself. Up to 3 characters per account.</p>
+          <p>Then choose a faction and a class - you get a ready set and 1000 gold. <code>[Guide</code> helps a newcomer, the schedule is <code>[events</code>, the news <code>[news</code>. To write into the chat, start the line with a comma: <code>,hello all</code>.</p>
+        </div></div>
+        <figure><img src="img/orion/7-profile.jpg" alt="The list of profiles: choose yours and press Launch" loading="lazy"></figure>
+      </section>
+
+      <section class="slab gstep">
+        <div class="gstep__head"><span class="step__n" aria-hidden="true">?</span><div>
+          <h2>If it does not work</h2>
+          <ul>
+            <li><b>It does not connect or drops you at once</b> - check steps 6-7: the encryption must be <code>No Crypt</code>, the version <code>7.0.102.3</code>. Check the address and the port in the profile (step 3).</li>
+            <li><b>It says the files are not found</b> - "The path to the UO files" must lead to the folder with <code>tiledata.mul</code> and <code>map0.mul</code> (the game folder where the launcher downloaded the client).</li>
+            <li><b>The antivirus complains about the launcher</b> - add the Orion folder to the exceptions or download the launcher again from the official page.</li>
+            <li>Nothing helped - write in the <a href="https://discord.gg/6AzDWFs2Xu" target="_blank" rel="noopener">Discord</a> and attach a screenshot of the error.</li>
+          </ul>
+        </div></div>
+      </section>
+    </main>
+  </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="The screenshot enlarged"><img alt=""></div>
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox'), big = box.querySelector('img');
+      document.querySelectorAll('.gstep img').forEach(function (img) {
+        img.addEventListener('click', function () { big.src = img.src; big.alt = img.alt; box.classList.add('is-open'); });
+      });
+      function close() { box.classList.remove('is-open'); big.removeAttribute('src'); }
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+</body>
+</html>

@@ -3,14 +3,25 @@
   <url><loc>https://ossk1az.github.io/boc-site/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/ru.html</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/classes.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/classes.en.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/events.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/events.en.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/houses.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/houses.en.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/magic.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/magic.en.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/commands.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/commands.en.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/rules.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/rules.en.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/updates.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/updates.en.html</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/stats.html</loc><changefreq>hourly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/stats.en.html</loc><changefreq>hourly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/orion.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/orion.en.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/terms.en.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://ossk1az.github.io/boc-site/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://ossk1az.github.io/boc-site/privacy.en.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
