@@ -257,29 +257,29 @@ window.content = {
       {
         icon: "⚔️", name: "Воин", role: "Ближний бой", factions: ["order", "chaos"],
         stats: { Str: 150, Dex: 100, Int: 50 },
-        skills: ["Swords 150", "Healing 150", "Parry 130", "Chivalry 100"],
+        skills: ["Swords 150", "Healing 150", "Parry 150", "Tactics 150", "Chivalry 100"],
         pros: ["Самый живучий", "Лучшее лечение бинтами"],
         cons: ["Нет сопротивления магии", "Должен догнать цель"]
       },
       {
         icon: "🏹", name: "Лучник", role: "Дальний бой", factions: ["order", "chaos"],
         stats: { Str: 100, Dex: 130, Int: 70 },
-        skills: ["Archery 150", "Detect Hidden 150", "Tracking 80"],
+        skills: ["Archery 150", "Detect Hidden 150", "Bushido 100", "Tracking 55"],
         pros: ["Урон издалека", "Выбивает Изгоев из невидимости"],
         cons: ["Лёгкая броня", "Стрелы кончаются"]
       },
       {
         icon: "🔮", name: "Маг", role: "«Стеклянная пушка»", factions: ["order", "chaos"],
         stats: { Str: 70, Dex: 80, Int: 150 },
-        skills: ["Magery 150", "Eval Int 150", "Meditation 150", "Resisting Spells 100"],
-        pros: ["Самый большой урон", "Сильный контроль"],
+        skills: ["Magery 150", "Necromancy 100", "Spirit Speak 100", "Resisting Spells 150"],
+        pros: ["Самый большой урон", "Проклятия и превращения некроманта"],
         cons: ["Не носит броню", "Без реагентов беспомощен"]
       },
       {
         icon: "🧤", name: "Карманник", role: "Кража и разведка", factions: ["outcasts"],
         stats: { Str: 80, Dex: 150, Int: 70 },
-        skills: ["Stealing 150", "Snooping 110", "Hiding 150", "Stealth 150", "Lockpicking 100"],
-        pros: ["Лучший вор", "Вскрывает тайники за 3 секунды"],
+        skills: ["Stealing 150", "Hiding 150", "Stealth 150", "Fencing 150", "Snooping 60"],
+        pros: ["Лучший вор", "Ninjitsu: облик зверя и прыжок в тень"],
         cons: ["Слабейший в открытом бою"]
       },
       {
@@ -298,7 +298,7 @@ window.content = {
       }
     ],
     factionNames: { order: "Орден", chaos: "Хаос", outcasts: "Изгои" },
-    note: "Сумма характеристик всегда 300, билд фиксированный, вещи дают до +20 к навыку."
+    note: "Сумма характеристик всегда 300, сумма навыков у каждого класса 1000, билд фиксированный, вещи дают до +20 к навыку."
   },
 
   /* ---------- СОБЫТИЯ ---------- */
