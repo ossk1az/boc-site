@@ -2,6 +2,13 @@
  "channel": "https://www.youtube.com/@bridgeofconflict",
  "videos": [
   {
+   "id": "LnXW-H0vpHI",
+   "title": "Огненный шторм над мостом Британии – бой за жизнь",
+   "published": "2026-12-21T17:09:35+00:00",
+   "kind": "siege",
+   "short": true
+  },
+  {
    "id": "3S0JXwKaN2g",
    "title": "Corwin в вихре крови — эпичная битва за мост Британии",
    "published": "2026-12-20T17:09:41+00:00",
