@@ -1,16 +1,16 @@
 {
  "version": 1,
- "tag": "client-20261223-1630",
- "created": "2026-12-23T16:30:00+02:00",
+ "tag": "client-20261223-1800",
+ "created": "2026-12-23T18:00:00+02:00",
  "address": "46.175.147.143",
  "port": 2593,
  "clientVersion": "7.0.102.3",
  "launcher": {
   "path": "Bridge of Conflict Launcher.exe",
-  "size": 6987264,
-  "sha256": "8a5552e0acf29830c2e0bd7ede6bf03a3713652ea7bb3c107c79786d440ce389",
-  "url": "https://github.com/ossk1az/boc-site/releases/download/client-20261223-1630/BoC-Launcher.exe",
-  "version": "2.3.0.0"
+  "size": 6999552,
+  "sha256": "e42cd85326957cb3849ea83ece10bb033c8cbc8750f5e33189d5fbebf621e292",
+  "url": "https://github.com/ossk1az/boc-site/releases/download/client-20261223-1800/BoC-Launcher.exe",
+  "version": "2.4.0.0"
  },
  "files": [
   {
