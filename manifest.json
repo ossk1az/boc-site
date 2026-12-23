@@ -7,8 +7,8 @@
  "clientVersion": "7.0.102.3",
  "launcher": {
   "path": "Bridge of Conflict Launcher.exe",
-  "size": 6933504,
-  "sha256": "a755a84803280de6084ae5c30f32e5ae6d609faded5f7e381ee5ded97f951578",
+  "size": 6987264,
+  "sha256": "8a5552e0acf29830c2e0bd7ede6bf03a3713652ea7bb3c107c79786d440ce389",
   "url": "https://github.com/ossk1az/boc-site/releases/download/client-20261223-1630/BoC-Launcher.exe",
   "version": "2.3.0.0"
  },
