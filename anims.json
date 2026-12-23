@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "created": "2026-12-23T14:58:31Z",
+ "files": [
+  {
+   "path": "anim6.mul",
+   "size": 4753199,
+   "sha256": "321b331782618c918bf82d2b06ce49c712755d458d4e41f9f51475d06e888ac3",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/d24ea39fd007eef35d623f054617d028e1dd111f/anim6.mul.gz",
+   "gz": 2662811
+  },
+  {
+   "path": "anim6.idx",
+   "size": 268680,
+   "sha256": "353d1d094aca37b82705ce9f10a91ec86b3c8edaf0868ba5655744ab0759b203",
+   "url": "https://raw.githubusercontent.com/ossk1az/boc-site/d24ea39fd007eef35d623f054617d028e1dd111f/anim6.idx.gz",
+   "gz": 3117
+  }
+ ],
+ "bodyconv": [
+  "118 -1 -1 -1 -1 200",
+  "120 -1 -1 -1 -1 201",
+  "119 -1 -1 -1 -1 202",
+  "117 -1 -1 -1 -1 203",
+  "188 -1 -1 -1 -1 204",
+  "169 -1 -1 -1 -1 205"
+ ],
+ "mobtypes": [
+  "118\tANIMAL\t0",
+  "120\tANIMAL\t0",
+  "119\tANIMAL\t0",
+  "117\tANIMAL\t0",
+  "188\tANIMAL\t0",
+  "169\tANIMAL\t0"
+ ],
+ "names": {
+  "118": "Order War Horse (TB war horse 0x76 / item 0x3EB2)",
+  "120": "Chaos War Horse (Minax war horse 0x78 / 0x3EAF)",
+  "119": "Owlbear (CoM war horse 0x77 / 0x3EB1)",
+  "117": "Skeletal Llama (Silver Steed 0x75 / 0x3EA8)",
+  "188": "Skeletal Orn (Savage Ridgeback 188 / 0x3EB8)",
+  "169": "Skeletal Zostrich (Fire Beetle 169 / 0x3E95)"
+ }
+}
