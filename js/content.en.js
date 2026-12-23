@@ -792,6 +792,7 @@
           title: "Rating and rewards",
           items: [
             { cmd: "[Rating", text: "the season rating: overall, PvP, PvE, Rift, Hunter" },
+            { cmd: "[marks / [знаки", text: "your Faction Marks and how many are left to the faction war horse" },
             { cmd: "[achievements / [достижения", text: "steps, points, gold, titles; [achievements others - target a player" },
             { cmd: "[titles / [звания", text: "the title over your head: ranks, champion, holidays, achievements" },
             { cmd: "[Campaign", text: "the campaign of the week: faction goals and progress" },
