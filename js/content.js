@@ -22,7 +22,9 @@ window.content = {
     server: "46.175.147.143:2593",
     orionGuide: "orion.html", // пошаговый гайд по клиенту Орион
     youtube: "https://www.youtube.com/@bridgeofconflict", // YouTube-канал сервера
-    vote: "https://topg.org/ultima-private-servers/server-690203" // страница сервера на TopG (238)
+    vote: "https://topg.org/ultima-private-servers/server-690203",
+    voteBanner: "https://topg.org/vb/690203/w.svg", // 468x60 on the home page
+    voteBadge: "https://topg.org/vb/690203/b.svg" // 88x31 in the footer // страница сервера на TopG (238)
   },
 
   /* ---------- ШАПКА ---------- */
@@ -239,7 +241,7 @@ window.content = {
     btnPlay: "Начать играть",
     btnDiscord: "Присоединиться к Discord",
     btnVote: "Голосовать за сервер",
-    voteNote: "**Голос с сайта НЕ даёт награду.** Чтобы получить Vote Coin, голосуйте **из игры**: команда **[vote**. Голосуйте каждый день — серия 7, 14 и 30 дней даёт бонусные монеты.",
+    voteNote: "Голосуй каждые 6 часов и получай **Vote Coin**: из игры командой **[vote** или прямо здесь — на странице TopG впиши в поле имени **имя своего персонажа**, монета придёт в игру. Серия 7, 14 и 30 дней даёт бонусные монеты.",
     image: { src: "img/hero.jpg", note: "скриншот моста на закате" }
   },
 
@@ -919,6 +921,7 @@ window.content = {
     discord: "Discord",
     client: "Скачать лаунчер",
     youtube: "Наш канал на YouTube",
+    voteHint: "Голосуй на TopG: впиши имя своего персонажа — **Vote Coin** придёт в игру", // 262
     time: "Время сервера — Киев (Europe/Kyiv)",
     timeNow: "Сейчас на сервере:",
     legal: "Ultima Online — торговая марка Electronic Arts. YouTube — торговая марка Google LLC. Bridge of Conflict — некоммерческий фанатский сервер."

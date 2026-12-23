@@ -223,7 +223,7 @@
       btnPlay: "Start playing",
       btnDiscord: "Join the Discord",
       btnVote: "Vote for the server",
-      voteNote: "**A vote from this site gives NO reward.** To get Vote Coins, vote **from the game**: the command **[vote**. Vote every day - a streak of 7, 14 and 30 days gives bonus coins.",
+      voteNote: "Vote every 6 hours and get **Vote Coins**: from the game with the command **[vote**, or right here - on the TopG page type **the name of your character** into the name field, the coin comes into the game. A streak of 7, 14 and 30 days gives bonus coins.",
       image: { src: "img/hero.jpg", note: "the bridge at sunset" }
     },
 
@@ -877,6 +877,7 @@
       discord: "Discord",
       client: "Download the launcher",
       youtube: "Our YouTube channel",
+      voteHint: "Vote on TopG: type the name of your character - the **Vote Coin** comes into the game", // 262
       time: "Server time - Kyiv (Europe/Kyiv)",
       timeNow: "Now on the server:",
       legal: "Ultima Online is a trademark of Electronic Arts. YouTube is a trademark of Google LLC. Bridge of Conflict is a non-commercial fan server."

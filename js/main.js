@@ -94,7 +94,7 @@
           '<a class="btn btn--ghost" ' + linkAttrs(c.links.discord) + '>' + esc(c.hero.btnDiscord) + '</a>' +
           (c.links.vote && c.hero.btnVote ? '<a class="btn btn--ghost" ' + linkAttrs(c.links.vote) + '>' + esc(c.hero.btnVote) + '</a>' : '') +
         '</div>' +
-        (c.links.vote && c.hero.voteNote ? '<p class="hero__vote">' + fmt(c.hero.voteNote) + '</p>' : '') +
+        (c.links.vote && c.hero.voteNote ? '<p class="hero__vote">' + (c.links.voteBanner ? '<a ' + linkAttrs(c.links.vote) + ' data-goatcounter-click="vote-banner"><img src="' + c.links.voteBanner + '" alt="Vote for Bridge of Conflict on TopG" width="728" height="90"></a> ' : '') + fmt(c.hero.voteNote) + '</p>' : '') +
         '<div class="timer" id="timer" role="timer" aria-live="off">' +
           '<p class="timer__label" id="timer-label">' + esc(b.labelNext) + '</p>' +
           '<div class="timer__digits">' +
@@ -482,6 +482,10 @@
       '<svg class="yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/>' +
       '<path d="M11 5.5v9l8-4.5z" fill="#FFF"/></svg>' +
       '<span>' + esc(ft.youtube) + '</span></a></p>' +
+    // 262: the TopG banner (the official badge of the server; a vote with the character name in TopG's field pays in the game)
+    (c.links.vote && c.links.voteBadge ? '<p class="footer__vote"><a ' + linkAttrs(c.links.vote) + ' data-goatcounter-click="vote-banner">' +
+      '<img src="' + c.links.voteBadge + '" alt="' + esc(ft.voteAlt || 'Vote for Bridge of Conflict on TopG') + '" width="88" height="31" loading="lazy"></a>' +
+      (ft.voteHint ? '<span>' + fmt(ft.voteHint) + '</span>' : '') + '</p>' : '') +
     '<p class="footer__links">' +
       '<a ' + linkAttrs(c.links.discord) + '>' + esc(ft.discord) + '</a>' +
       '<a ' + linkAttrs(c.links.client) + '>' + esc(ft.client) + '</a>' +
