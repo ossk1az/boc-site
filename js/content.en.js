@@ -783,6 +783,7 @@
             { cmd: "[skins / [облики", text: "hide the looks of other players and see their real clothes" },
             { cmd: "[birthday 15.03 / [деньрождения", text: "your birthday (day and month, once): a greeting and a gift" },
             { cmd: "[sounds / [звуки", text: "turn the event sounds off or on (for the whole account)" },
+            { cmd: "[sync / [синхр", text: "the key for the launcher: the same ClassicUO settings and macros on every device; [sync undo - the previous version" },
             { cmd: "[stack / [сложить", text: "join equal stacks in the bank and its bags - frees places" },
             { cmd: "[home", text: "a travel scroll to your house (7 seconds standing still, the scroll from the obelisk)" },
             { cmd: "[base", text: "a travel scroll to the start of your faction (7 seconds standing still)" }
