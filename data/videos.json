@@ -2,6 +2,13 @@
  "channel": "https://www.youtube.com/@bridgeofconflict",
  "videos": [
   {
+   "id": "FD8rTlBTY2E",
+   "title": "Merlin: Мерлин устоял в кровавом хаосе обороны Британии",
+   "published": "2026-12-24T17:09:13+00:00",
+   "kind": "siege",
+   "short": true
+  },
+  {
    "id": "H9LCJ3goTk8",
    "title": "Marakot: Битва за мост — 25 убийств",
    "published": "2026-12-23T17:09:30+00:00",
