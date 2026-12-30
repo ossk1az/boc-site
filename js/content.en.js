@@ -771,7 +771,7 @@
             { cmd: "[olympus / [олимп", text: "Olympus: the rules, signing up (fee 10,000 gold) and bets on the fighters" },
             { cmd: "[bounty / [головы", text: "bounties: kill streaks, contracts, where the target was seen" },
             { cmd: "[contract / [заказ", text: "put a bounty on an enemy's head (500-10,000 gold + 10%, for 24 hours)" },
-            { cmd: "[where bridge / [куда", text: "an arrow to a running event: bridge, siege, rift, dungeon, caravan" },
+            { cmd: "[where bridge / [куда", text: "an arrow to a running event: bridge, siege, rift, relic, dungeon, caravan" },
             { cmd: "[arrow off / [стрелка", text: "the arrow to an event when it starts: off or on (whole account)" }
           ]
         },
