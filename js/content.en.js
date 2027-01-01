@@ -772,6 +772,7 @@
             { cmd: "[bounty / [головы", text: "bounties: kill streaks, contracts, where the target was seen" },
             { cmd: "[contract / [заказ", text: "put a bounty on an enemy's head (500-10,000 gold + 10%, for 24 hours)" },
             { cmd: "[where bridge / [куда", text: "an arrow to a running event: bridge, siege, rift, relic, dungeon, caravan" },
+            { cmd: "[legends / [легенды", text: "the legends of Britain: places found, stories, hints and an arrow to a place" },
             { cmd: "[arrow off / [стрелка", text: "the arrow to an event when it starts: off or on (whole account)" }
           ]
         },
