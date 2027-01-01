@@ -475,7 +475,7 @@
         },
         {
           icon: "🛡️", name: "Siege of Britain", when: "Once a week · a random evening 19:00-21:30", wide: true,
-          text: "The army of the Black Banner marches on the city from all four gates: infantry, crossbowmen, mages, healers, standard bearers, knights, shadows and sappers with powder. A truce in the city - all the factions defend the central square together: an iron fence, four gates and the Heart of Britain - the orange statue in the centre. The fallen rise at the Heart in 15 seconds; an obelisk, an enchantress and a quartermaster stand on the square. At the end the Black Marshal comes. The reward is siege medals, the best faction becomes the Defenders of Britain. If the city falls, all the trade points become nobody's. More in the section \"Siege of Britain\"."
+          text: "The army of the Black Banner marches on the city from all four gates: infantry, crossbowmen, mages, healers, standard bearers, knights, shadows and sappers with powder. A truce in the city - all the factions defend the central square together: an iron fence, five gates and the Heart of Britain - the orange statue in the centre. The fallen rise at the Heart in 15 seconds; an obelisk, an enchantress and a quartermaster stand on the square. At the end the Black Marshal comes. The reward is siege medals, the best faction becomes the Defenders of Britain. If the city falls, all the trade points become nobody's. More in the section \"Siege of Britain\"."
         },
         {
           icon: "🏛️", name: "Olympus", when: "Every Friday · 21:00", wide: true,
@@ -639,7 +639,7 @@
       items: [
         { icon: "🤝", title: "Truce", text: "While the siege is on, nobody in the city can harm each other or steal - no faction. The bots of every faction defend the city too." },
         { icon: "⚔️", title: "Four waves", text: "The army comes from all four gates of the city and attacks everyone it sees on the way. The more defenders, the bigger and tougher the army." },
-        { icon: "🏰", title: "The fortified square", text: "The stepped square is closed by an iron fence with four gates. You can see and shoot through the fence. The defenders open the gates with a double click, the army only breaks them." },
+        { icon: "🏰", title: "The fortified square", text: "The stepped square is closed by an iron fence with five gates. You can see and shoot through the fence. The defenders open the gates with a double click, the army only breaks them." },
         { icon: "🗿", title: "The Heart of Britain", text: "The orange statue in the centre of the square. If the army destroys it, the city falls at once." },
         { icon: "💣", title: "Sappers", text: "They run with powder to the gates and to the Heart. Kill a sapper on the way and his keg blows up among his own soldiers." },
         { icon: "♻️", title: "Rising at the Heart", text: "Those who fall in the city come back inside the fence in 15 seconds and cannot be hurt for the first 5 seconds. The faction starts are closed until the end of the siege." },
